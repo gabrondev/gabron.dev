@@ -1,0 +1,16 @@
+{
+  "name": "gabron-dev",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Meu blog pessoal e CMS.",
+  "engines": {
+    "node": "26.x"
+  },
+  "packageManager": "npm@11.20.0",
+  "workspaces": [
+    "backend",
+    "core",
+    "frontend",
+    "cms"
+  ]
+}

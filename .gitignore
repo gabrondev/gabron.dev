@@ -1,0 +1,25 @@
+# Dependências
+node_modules/
+
+# Builds e caches
+dist/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+
+# Variáveis de ambiente
+.env
+.env.*
+!.env.example
+
+# Hospedagem
+.vercel/
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+
+# Referências e instruções locais de IA
+referencias/
+AGENTS.md
