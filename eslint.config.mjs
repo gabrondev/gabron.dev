@@ -2,13 +2,19 @@ import js from '@eslint/js';
 import { defineConfig, globalIgnores } from 'eslint/config';
 import tseslint from 'typescript-eslint';
 import globals from 'globals';
+import nextVitals from 'eslint-config-next/core-web-vitals';
+import nextTypescript from 'eslint-config-next/typescript';
 import prettier from 'eslint-config-prettier/flat';
 
 export default defineConfig(
   globalIgnores(['**/dist/**', '**/.next/**', '**/out/**', '**/coverage/**', '**/next-env.d.ts']),
 
   {
-    files: ['**/*.{js,mjs,cjs,ts,mts,cts,jsx,tsx}'],
+    files: [
+      'backend/**/*.{js,mjs,cjs,ts,mts,cts}',
+      'core/**/*.{js,mjs,cjs,ts,mts,cts}',
+      'eslint.config.mjs',
+    ],
     extends: [js.configs.recommended, tseslint.configs.recommended],
   },
 
@@ -16,6 +22,16 @@ export default defineConfig(
     files: ['backend/**/*.{js,mjs,ts,mts}'],
     languageOptions: {
       globals: globals.node,
+    },
+  },
+
+  {
+    files: ['frontend/**/*.{js,mjs,cjs,ts,mts,cts,jsx,tsx}'],
+    extends: [nextVitals, nextTypescript],
+    settings: {
+      next: {
+        rootDir: 'frontend/',
+      },
     },
   },
 
