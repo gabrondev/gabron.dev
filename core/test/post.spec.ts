@@ -12,6 +12,8 @@ describe('Post', () => {
     expect(post.status).toBe('PUBLISHED');
     expect(post.publishedAt).toEqual(props.publishedAt);
     expect(post.tags).toHaveLength(1);
+    expect(post.createdAt).toEqual(props.createdAt);
+    expect(post.updatedAt).toEqual(props.updatedAt);
   });
 
   it('deve permitir um rascunho com conteúdo incompleto', () => {

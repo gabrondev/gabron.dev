@@ -1,7 +1,7 @@
 import { Controller, Get, Inject, NotFoundException, Param } from '@nestjs/common';
 import { GetPublishedPostBySlug, ListPublishedPosts } from '@gabron/core';
 import type { PostListItemDto, PostResponseDto } from './dto/post-response-dto.js';
-import { toPostListItemDto, toPostResponseDto } from './mapper/post-response-mapper.js';
+import { toPostListItemDto, toPostResponseDto } from './mapper/post-response.mapper.js';
 
 @Controller('posts')
 export class PostController {
