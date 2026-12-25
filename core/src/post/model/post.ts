@@ -61,7 +61,7 @@ export class Post {
     this.content = props.content;
     this.status = props.status;
     this.createdAt = props.createdAt;
-    this.updatedAt = props.createdAt;
+    this.updatedAt = props.updatedAt;
     this.publishedAt = props.publishedAt;
     this.tags = [...props.tags];
   }
