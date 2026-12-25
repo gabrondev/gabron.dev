@@ -7,7 +7,15 @@ import nextTypescript from 'eslint-config-next/typescript';
 import prettier from 'eslint-config-prettier/flat';
 
 export default defineConfig(
-  globalIgnores(['**/dist/**', '**/.next/**', '**/out/**', '**/coverage/**', '**/next-env.d.ts']),
+  globalIgnores([
+    '**/dist/**',
+    '**/.next/**',
+    '**/out/**',
+    '**/coverage/**',
+    '**/next-env.d.ts',
+    'eslint.config.mjs',
+    'src/generated/prisma/**',
+  ]),
 
   {
     files: [

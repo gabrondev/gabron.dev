@@ -1,0 +1,21 @@
+@baseUrl = http://localhost:3001
+
+### Listar artigos publicados — 200 OK
+GET {{baseUrl}}/posts
+Accept: application/json
+
+### Consultar artigo publicado — 200 OK
+GET {{baseUrl}}/posts/m02-artigo-publicado
+Accept: application/json
+
+### Consultar rascunho privado — 404 Not Found
+GET {{baseUrl}}/posts/m02-artigo-rascunho
+Accept: application/json
+
+### Consultar artigo inexistente — 404 Not Found
+GET {{baseUrl}}/posts/artigo-inexistente
+Accept: application/json
+
+### Consultar slug inválido — 404 Not Found
+GET {{baseUrl}}/posts/slug--invalido
+Accept: application/json

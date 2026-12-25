@@ -7,3 +7,4 @@ package-lock.json
 next-env.d.ts
 referencias/
 AGENTS.md
+backend/src/generated/prisma/
