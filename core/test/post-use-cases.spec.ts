@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 
 import {
+  LOCALES,
   Post,
   ListPublishedPosts,
   GetPublishedPostBySlug,
@@ -18,7 +19,7 @@ function createRepositoryMock() {
 }
 
 describe('ListPublishedPosts', () => {
-  it('deve retornar os artigos publicados', async () => {
+  it('should return published posts', async () => {
     const post = new Post(createPostProps());
     const repository = createRepositoryMock();
 
@@ -32,7 +33,7 @@ describe('ListPublishedPosts', () => {
     expect(repository.findAllPublished).toHaveBeenCalledTimes(1);
   });
 
-  it('deve retornar uma lista vazia quando não houver artigos', async () => {
+  it('should return an empty list when no published posts exist', async () => {
     const repository = createRepositoryMock();
     const useCase = new ListPublishedPosts(repository);
 
@@ -42,35 +43,42 @@ describe('ListPublishedPosts', () => {
   });
 });
 
-describe('GetPublishedPostBySlug', () => {
-  it('deve retornar o artigo correspondente ao slug', async () => {
+describe.each(LOCALES)('GetPublishedPostBySlug: %s', (locale) => {
+  it('should return the published post matching the slug and locale', async () => {
     const post = new Post(createPostProps());
     const repository = createRepositoryMock();
 
     repository.findPublishedBySlug.mockResolvedValue(post);
 
     const useCase = new GetPublishedPostBySlug(repository);
+    const slug = post.translations[locale].slug;
 
-    const result = await useCase.execute(post.slug);
+    if (!slug) {
+      throw new Error('Test fixture requires a valid slug.');
+    }
+
+    const result = await useCase.execute(slug, locale);
 
     expect(result).toEqual(post);
-    expect(repository.findPublishedBySlug).toHaveBeenCalledWith(post.slug);
+    expect(repository.findPublishedBySlug).toHaveBeenCalledExactlyOnceWith(slug, locale);
   });
 
-  it('deve retornar null quando o artigo não existir', async () => {
+  it('should return null when the published post does not exist', async () => {
     const repository = createRepositoryMock();
     const useCase = new GetPublishedPostBySlug(repository);
 
-    const result = await useCase.execute('artigo-inexistente');
+    const slug = 'non-existent-post';
+    const result = await useCase.execute(slug, locale);
 
     expect(result).toBeNull();
+    expect(repository.findPublishedBySlug).toHaveBeenCalledExactlyOnceWith(slug, locale);
   });
 
-  it('não deve consultar o repositório quando o slug for inválido', async () => {
+  it('should not query the repository when the slug is invalid', async () => {
     const repository = createRepositoryMock();
     const useCase = new GetPublishedPostBySlug(repository);
 
-    const result = await useCase.execute('slug--invalido');
+    const result = await useCase.execute('invalid--slug', locale);
 
     expect(result).toBeNull();
     expect(repository.findPublishedBySlug).not.toHaveBeenCalled();

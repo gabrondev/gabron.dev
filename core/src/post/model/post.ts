@@ -1,13 +1,18 @@
+import type { Locale, Localized } from '../../shared/locale.ts';
 import type { Tag } from '../../tag/model/tag.ts';
 import type { PostStatus } from './post-status.ts';
 import { isValidSlug } from '../../shared/slug.ts';
 
+export interface PostTranslation {
+  readonly title: string;
+  readonly slug: string | null;
+  readonly description: string;
+  readonly content: string;
+}
+
 export interface PostProps {
   id: string;
-  title: string;
-  slug: string;
-  description: string;
-  content: string;
+  translations: Localized<PostTranslation>;
   status: PostStatus;
   createdAt: Date;
   updatedAt: Date;
@@ -17,10 +22,7 @@ export interface PostProps {
 
 export class Post {
   readonly id: string;
-  readonly title: string;
-  readonly slug: string;
-  readonly description: string;
-  readonly content: string;
+  readonly translations: Localized<PostTranslation>;
   readonly status: PostStatus;
   readonly createdAt: Date;
   readonly updatedAt: Date;
@@ -32,37 +34,59 @@ export class Post {
       throw new Error('Post ID is required.');
     }
 
-    if (!isValidSlug(props.slug)) {
-      throw new Error('Invalid post slug.');
-    }
-
-    if (props.status === 'PUBLISHED') {
-      if (!props.title.trim()) {
-        throw new Error('Published post requires a title.');
-      }
-
-      if (!props.description.trim()) {
-        throw new Error('Published post requires a description');
-      }
-
-      if (!props.content.trim()) {
-        throw new Error('Published post requires content.');
-      }
-
-      if (!props.publishedAt) {
-        throw new Error('Published post requires a publication date.');
-      }
+    if (props.status === 'PUBLISHED' && !props.publishedAt) {
+      throw new Error('Published post requires a publication date.');
     }
 
     this.id = props.id;
-    this.title = props.title.trim();
-    this.slug = props.slug;
-    this.description = props.description.trim();
-    this.content = props.content;
     this.status = props.status;
+
+    this.translations = {
+      'pt-BR': this.normalizeTranslation(props.translations['pt-BR'], 'pt-BR', props.status),
+      en: this.normalizeTranslation(props.translations.en, 'en', props.status),
+    };
+
     this.createdAt = props.createdAt;
     this.updatedAt = props.updatedAt;
     this.publishedAt = props.publishedAt;
     this.tags = [...props.tags];
+  }
+
+  private normalizeTranslation(
+    translation: PostTranslation,
+    locale: Locale,
+    status: PostStatus,
+  ): PostTranslation {
+    if (!translation) {
+      throw new Error(`Post translation is required for ${locale}.`);
+    }
+
+    const title = translation.title.trim();
+    const description = translation.description.trim();
+    const { slug, content } = translation;
+
+    if (slug !== null && !isValidSlug(slug)) {
+      throw new Error(`Invalid post slug for ${locale}.`);
+    }
+
+    if (status === 'PUBLISHED') {
+      if (!title) {
+        throw new Error(`Published post requires a title for ${locale}.`);
+      }
+
+      if (!slug) {
+        throw new Error(`Published post requires a slug for ${locale}.`);
+      }
+
+      if (!description) {
+        throw new Error(`Published post requires a description for ${locale}.`);
+      }
+
+      if (!content.trim()) {
+        throw new Error(`Published post requires content for ${locale}`);
+      }
+    }
+
+    return { title, slug, description, content };
   }
 }
