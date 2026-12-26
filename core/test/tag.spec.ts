@@ -1,59 +1,76 @@
 import { describe, expect, it } from 'vitest';
-import { Tag } from '../src/index.ts';
+import { LOCALES, Tag, type TagProps } from '../src/index.ts';
 
 describe('Tag', () => {
-  const props = {
+  const props: TagProps = {
     id: '550e8400-e29b-41d4-a716-446655440000',
-    name: 'TypeScript',
-    slug: 'typescript',
+    translations: {
+      'pt-BR': {
+        name: 'Programação',
+        slug: 'programacao',
+      },
+      en: {
+        name: 'Programming',
+        slug: 'programming',
+      },
+    },
   };
 
-  it('deve criar uma tag válida', () => {
+  it('should create a valid bilingual tag', () => {
     const tag = new Tag(props);
 
     expect(tag.id).toBe(props.id);
-    expect(tag.name).toBe(props.name);
-    expect(tag.slug).toBe(props.slug);
+    expect(tag.translations).toEqual(props.translations);
   });
 
-  it('deve remover espaços excedentes do nome', () => {
+  it('should reject an empty ID', () => {
+    expect(() => new Tag({ ...props, id: '' })).toThrow();
+  });
+
+  it.each(LOCALES)('should trim whitespace from the name for %s', (locale) => {
     const tag = new Tag({
       ...props,
-      name: '   TypeScript   ',
+      translations: {
+        ...props.translations,
+        [locale]: {
+          ...props.translations[locale],
+          name: '   TypeScript   ',
+        },
+      },
     });
 
-    expect(tag.name).toBe('TypeScript');
+    expect(tag.translations[locale].name).toBe('TypeScript');
   });
 
-  it('deve rejeitar um ID vazio', () => {
+  it.each(LOCALES)('should reject an empty name for %s', (locale) => {
     expect(
       () =>
         new Tag({
           ...props,
-          id: '',
+          translations: {
+            ...props.translations,
+            [locale]: {
+              ...props.translations[locale],
+              name: '',
+            },
+          },
         }),
     ).toThrow();
   });
 
-  it('deve rejeitar um nome vazio', () => {
+  it.each(LOCALES)('should reject an invalid slug for %s', (locale) => {
     expect(
       () =>
         new Tag({
           ...props,
-          name: '',
+          translations: {
+            ...props.translations,
+            [locale]: {
+              ...props.translations[locale],
+              slug: 'slug--invalido',
+            },
+          },
         }),
     ).toThrow();
-  });
-
-  it('deve rejeitar um slug inválido', () => {
-    expect(() => {
-      expect(
-        () =>
-          new Tag({
-            ...props,
-            slug: 'TypeScript inválido',
-          }),
-      ).toThrow();
-    });
   });
 });

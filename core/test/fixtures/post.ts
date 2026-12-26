@@ -14,8 +14,16 @@ export function createPostProps(overrides: Partial<PostProps> = {}): PostProps {
     tags: [
       new Tag({
         id: '550e8400-e29b-41d4-a716-446655440000',
-        name: 'TypeScript',
-        slug: 'typescript',
+        translations: {
+          'pt-BR': {
+            name: 'TypeScript',
+            slug: 'typescript',
+          },
+          en: {
+            name: 'TypeScript',
+            slug: 'typescript',
+          },
+        },
       }),
     ],
     ...overrides,
