@@ -1,9 +1,10 @@
+import { DEFAULT_LOCALE } from '@/i18n/locale';
 import Link from 'next/link';
 
 import { getPublishedPosts } from '@/post/api/posts';
 
 export default async function Home() {
-  const posts = await getPublishedPosts();
+  const posts = await getPublishedPosts(DEFAULT_LOCALE);
 
   return (
     <main className="mx-auto max-w-3xl px-6 py-12">

@@ -7,50 +7,118 @@ import { AppModule } from '../src/app.module.js';
 import { PrismaService } from '../src/database/prisma.service.js';
 import type { Prisma } from '../src/generated/prisma/client.js';
 
+const postInclude = {
+  translations: true,
+  tags: {
+    include: {
+      translations: true,
+    },
+  },
+} as const;
+
 type PostRow = Prisma.PostGetPayload<{
-  include: { tags: true };
+  include: typeof postInclude;
 }>;
 
-const post = {
-  id: '550e8400-e29b-41d4-a716-446655440001',
+const postId = '550e8400-e29b-41d4-a716-446655440001';
+const tagId = '550e8400-e29b-41d4-a716-446655440000';
+
+const ptBrTranslation = {
+  postId,
+  locale: 'PT_BR',
   title: 'Introdução ao TypeScript',
   slug: 'introducao-ao-typescript',
   description: 'Aprendendo os fundamentos do TypeScript.',
   content: '# Introdução\n\nMeu primeiro artigo.',
+} as const;
+
+const enTranslation = {
+  postId,
+  locale: 'EN',
+  title: 'Introduction to TypeScript',
+  slug: 'introduction-to-typescript',
+  description: 'Learning the fundamentals of TypeScript.',
+  content: '# Introduction\n\nMy first article.',
+} as const;
+
+const ptBrTagTranslation = {
+  tagId,
+  locale: 'PT_BR',
+  name: 'Programação',
+  slug: 'programacao',
+} as const;
+
+const enTagTranslation = {
+  tagId,
+  locale: 'EN',
+  name: 'Programming',
+  slug: 'programming',
+} as const;
+
+const post = {
+  id: postId,
   status: 'PUBLISHED',
   createdAt: new Date('2026-12-24T10:00:00Z'),
   updatedAt: new Date('2026-12-24T11:00:00Z'),
   publishedAt: new Date('2026-12-24T11:00:00Z'),
+  translations: [enTranslation, ptBrTranslation],
   tags: [
     {
-      id: '550e8400-e29b-41d4-a716-446655440000',
-      name: 'TypeScript',
-      slug: 'typescript',
+      id: tagId,
+      translations: [enTagTranslation, ptBrTagTranslation],
     },
   ],
 } satisfies PostRow;
 
+const scenarios = [
+  {
+    locale: 'pt-BR',
+    prismaLocale: 'PT_BR',
+    translation: ptBrTranslation,
+    tag: ptBrTagTranslation,
+  },
+  {
+    locale: 'en',
+    prismaLocale: 'EN',
+    translation: enTranslation,
+    tag: enTagTranslation,
+  },
+] as const;
+
+type Scenario = (typeof scenarios)[number];
+
+function createExpectedSummary(scenario: Scenario) {
+  return {
+    id: post.id,
+    locale: scenario.locale,
+    title: scenario.translation.title,
+    slug: scenario.translation.slug,
+    description: scenario.translation.description,
+    alternates: {
+      'pt-BR': ptBrTranslation.slug,
+      en: enTranslation.slug,
+    },
+    publishedAt: post.publishedAt.toISOString(),
+    updatedAt: post.updatedAt.toISOString(),
+    tags: [
+      {
+        id: tagId,
+        name: scenario.tag.name,
+        slug: scenario.tag.slug,
+        alternates: {
+          'pt-BR': ptBrTagTranslation.slug,
+          en: enTagTranslation.slug,
+        },
+      },
+    ],
+  };
+}
+
 const prismaMock = {
   post: {
     findMany: vi.fn<(args: Prisma.PostFindManyArgs) => Promise<PostRow[]>>(),
-
     findFirst: vi.fn<(args: Prisma.PostFindFirstArgs) => Promise<PostRow | null>>(),
   },
-};
-
-const expectedSummary = {
-  id: post.id,
-  title: post.title,
-  slug: post.slug,
-  description: post.description,
-  publishedAt: post.publishedAt.toISOString(),
-  updatedAt: post.updatedAt.toISOString(),
-  tags: [
-    {
-      name: 'TypeScript',
-      slug: 'typescript',
-    },
-  ],
 };
 
 describe('Posts (HTTP)', () => {
@@ -78,64 +146,136 @@ describe('Posts (HTTP)', () => {
     await app?.close();
   });
 
-  describe('GET /posts', () => {
-    it('deve retornar os artigos publicados', async () => {
-      prismaMock.post.findMany.mockResolvedValue([post]);
+  describe.each(scenarios)('Locale: $locale', (scenario) => {
+    describe('GET /posts', () => {
+      it('should return localized published posts', async () => {
+        prismaMock.post.findMany.mockResolvedValue([post]);
 
-      await request(app.getHttpServer()).get('/posts').expect(200).expect([expectedSummary]);
+        await request(app.getHttpServer())
+          .get('/posts')
+          .query({ locale: scenario.locale })
+          .expect(200)
+          .expect([createExpectedSummary(scenario)]);
 
-      expect(prismaMock.post.findMany).toHaveBeenCalledWith({
-        where: { status: 'PUBLISHED' },
-        orderBy: { publishedAt: 'desc' },
-        include: { tags: true },
-      });
-    });
-
-    it('deve retornar uma lista vazia quando não houver artigos', async () => {
-      await request(app.getHttpServer()).get('/posts').expect(200).expect([]);
-    });
-  });
-
-  describe('GET /posts/:slug', () => {
-    it('deve retornar o conteúdo completo do artigo', async () => {
-      prismaMock.post.findFirst.mockResolvedValue(post);
-
-      await request(app.getHttpServer())
-        .get(`/posts/${post.slug}`)
-        .expect(200)
-        .expect({
-          ...expectedSummary,
-          content: post.content,
-        });
-
-      expect(prismaMock.post.findFirst).toHaveBeenCalledWith({
-        where: {
-          slug: post.slug,
-          status: 'PUBLISHED',
-        },
-        include: { tags: true },
-      });
-    });
-
-    it.each(['artigo-inexistente', 'artigo-rascunho'])(
-      'deve retornar 404 quando não existir artigo publicado com o slug %s',
-      async (slug) => {
-        await request(app.getHttpServer()).get(`/posts/${slug}`).expect(404);
-
-        expect(prismaMock.post.findFirst).toHaveBeenCalledWith({
+        expect(prismaMock.post.findMany).toHaveBeenCalledExactlyOnceWith({
           where: {
-            slug,
             status: 'PUBLISHED',
           },
-          include: { tags: true },
+          orderBy: {
+            publishedAt: 'desc',
+          },
+          include: postInclude,
         });
-      },
-    );
+      });
 
-    it('deve retornar 404 para um slug inválido sem consultar o banco', async () => {
-      await request(app.getHttpServer()).get('/posts/slug--invalido').expect(404);
+      it('should return an empty list when no published posts exist', async () => {
+        await request(app.getHttpServer())
+          .get('/posts')
+          .query({ locale: scenario.locale })
+          .expect(200)
+          .expect([]);
+      });
+    });
 
-      expect(prismaMock.post.findFirst).not.toHaveBeenCalled();
+    describe('GET /posts/:slug', () => {
+      it('should return the complete localized post', async () => {
+        prismaMock.post.findFirst.mockResolvedValue(post);
+
+        await request(app.getHttpServer())
+          .get(`/posts/${scenario.translation.slug}`)
+          .query({ locale: scenario.locale })
+          .expect(200)
+          .expect({
+            ...createExpectedSummary(scenario),
+            content: scenario.translation.content,
+          });
+
+        expect(prismaMock.post.findFirst).toHaveBeenCalledExactlyOnceWith({
+          where: {
+            status: 'PUBLISHED',
+            translations: {
+              some: {
+                slug: scenario.translation.slug,
+                locale: scenario.prismaLocale,
+              },
+            },
+          },
+          include: postInclude,
+        });
+      });
+
+      it.each(['non-existent-post', 'draft-post'])(
+        'should return 404 when no published post matches %s',
+        async (slug) => {
+          await request(app.getHttpServer())
+            .get(`/posts/${slug}`)
+            .query({ locale: scenario.locale })
+            .expect(404);
+
+          expect(prismaMock.post.findFirst).toHaveBeenCalledExactlyOnceWith({
+            where: {
+              status: 'PUBLISHED',
+              translations: {
+                some: {
+                  slug,
+                  locale: scenario.prismaLocale,
+                },
+              },
+            },
+            include: postInclude,
+          });
+        },
+      );
+
+      it('should not fall back to another locale', async () => {
+        const slug = scenario.locale === 'pt-BR' ? enTranslation.slug : ptBrTranslation.slug;
+
+        await request(app.getHttpServer())
+          .get(`/posts/${slug}`)
+          .query({ locale: scenario.locale })
+          .expect(404);
+
+        expect(prismaMock.post.findFirst).toHaveBeenCalledExactlyOnceWith({
+          where: {
+            status: 'PUBLISHED',
+            translations: {
+              some: {
+                slug,
+                locale: scenario.prismaLocale,
+              },
+            },
+          },
+          include: postInclude,
+        });
+      });
+
+      it('should reject an invalid slug without querying the database', async () => {
+        await request(app.getHttpServer())
+          .get('/posts/invalid--slug')
+          .query({ locale: scenario.locale })
+          .expect(404);
+
+        expect(prismaMock.post.findFirst).not.toHaveBeenCalled();
+      });
     });
   });
+
+  describe.each(['/posts', '/posts/introduction-to-typescript'])(
+    'Locale validation: %s',
+    (path) => {
+      it('should reject a missing locale', async () => {
+        await request(app.getHttpServer()).get(path).expect(400);
+
+        expect(prismaMock.post.findMany).not.toHaveBeenCalled();
+        expect(prismaMock.post.findFirst).not.toHaveBeenCalled();
+      });
+
+      it('should reject an unsupported locale', async () => {
+        await request(app.getHttpServer()).get(path).query({ locale: 'es' }).expect(400);
+
+        expect(prismaMock.post.findMany).not.toHaveBeenCalled();
+        expect(prismaMock.post.findFirst).not.toHaveBeenCalled();
+      });
+    },
+  );
 });

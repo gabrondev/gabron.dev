@@ -1,21 +1,34 @@
 @baseUrl = http://localhost:3001
 
-### Listar artigos publicados — 200 OK
+### List published posts in Portuguese
+GET {{baseUrl}}/posts?locale=pt-BR
+
+### List published posts in English
+GET {{baseUrl}}/posts?locale=en
+
+### Get Portuguese post
+GET {{baseUrl}}/posts/introducao-ao-typescript?locale=pt-BR
+
+### Get English post
+GET {{baseUrl}}/posts/introduction-to-typescript?locale=en
+
+### Reject locale mismatch
+GET {{baseUrl}}/posts/introducao-ao-typescript?locale=en
+
+### Reject Portuguese draft
+GET {{baseUrl}}/posts/artigo-rascunho?locale=pt-BR
+
+### Reject English draft
+GET {{baseUrl}}/posts/draft-post?locale=en
+
+### Reject non-existent post
+GET {{baseUrl}}/posts/non-existent-post?locale=en
+
+### Reject invalid slug
+GET {{baseUrl}}/posts/invalid--slug?locale=en
+
+### Reject unsupported locale
+GET {{baseUrl}}/posts?locale=es
+
+### Reject missing locale
 GET {{baseUrl}}/posts
-Accept: application/json
-
-### Consultar artigo publicado — 200 OK
-GET {{baseUrl}}/posts/m02-artigo-publicado
-Accept: application/json
-
-### Consultar rascunho privado — 404 Not Found
-GET {{baseUrl}}/posts/m02-artigo-rascunho
-Accept: application/json
-
-### Consultar artigo inexistente — 404 Not Found
-GET {{baseUrl}}/posts/artigo-inexistente
-Accept: application/json
-
-### Consultar slug inválido — 404 Not Found
-GET {{baseUrl}}/posts/slug--invalido
-Accept: application/json

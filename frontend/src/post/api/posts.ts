@@ -1,5 +1,6 @@
 import 'server-only';
 
+import type { Locale } from '@/i18n/locale';
 import type { PostListItemResponse, PostResponse } from '../model/post-response';
 
 function getApiUrl(): string {
@@ -12,8 +13,11 @@ function getApiUrl(): string {
   return apiUrl.replace(/\/+$/, '');
 }
 
-export async function getPublishedPosts(): Promise<PostListItemResponse[]> {
-  const response = await fetch(`${getApiUrl()}/posts`, {
+export async function getPublishedPosts(locale: Locale): Promise<PostListItemResponse[]> {
+  const url = new URL(`${getApiUrl()}/posts`);
+  url.searchParams.set('locale', locale);
+
+  const response = await fetch(url, {
     cache: 'no-store',
   });
 
@@ -24,8 +28,14 @@ export async function getPublishedPosts(): Promise<PostListItemResponse[]> {
   return response.json();
 }
 
-export async function getPublishedPostBySlug(slug: string): Promise<PostResponse | null> {
-  const response = await fetch(`${getApiUrl()}/posts/${encodeURIComponent(slug)}`, {
+export async function getPublishedPostBySlug(
+  slug: string,
+  locale: Locale,
+): Promise<PostResponse | null> {
+  const url = new URL(`${getApiUrl()}/posts/${encodeURIComponent(slug)}`);
+  url.searchParams.set('locale', locale);
+
+  const response = await fetch(url, {
     cache: 'no-store',
   });
 

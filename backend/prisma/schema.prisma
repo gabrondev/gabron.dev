@@ -7,6 +7,13 @@ datasource db {
   provider = "postgresql"
 }
 
+enum Locale {
+  PT_BR @map("pt-BR")
+  EN    @map("en")
+
+  @@map("locale")
+}
+
 enum PostStatus {
   DRAFT
   PUBLISHED
@@ -15,29 +22,53 @@ enum PostStatus {
 }
 
 model Post {
-  id          String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  title       String
-  slug        String     @unique
-  description String
-  content     String     @db.Text
-  status      PostStatus @default(DRAFT)
+  id     String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  status PostStatus @default(DRAFT)
 
   createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt   DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
   publishedAt DateTime? @map("published_at") @db.Timestamptz(3)
 
-  tags Tag[]
+  translations PostTranslation[]
+  tags         Tag[]
 
   @@index([status, publishedAt(sort: Desc)])
   @@map("posts")
 }
 
-model Tag {
-  id   String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  name String
-  slug String @unique
+model PostTranslation {
+  postId      String  @map("post_id") @db.Uuid
+  locale      Locale
+  title       String
+  slug        String?
+  description String
+  content     String  @db.Text
 
-  posts Post[]
+  post Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  @@id([postId, locale])
+  @@unique([locale, slug])
+  @@map("post_translations")
+}
+
+model Tag {
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+
+  translations TagTranslation[]
+  posts        Post[]
 
   @@map("tags")
+}
+
+model TagTranslation {
+  tagId  String @map("tag_id") @db.Uuid
+  locale Locale
+  name   String
+  slug   String
+
+  tag Tag @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([tagId, locale])
+  @@unique([locale, slug])
+  @@map("tag_translations")
 }
