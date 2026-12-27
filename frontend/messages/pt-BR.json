@@ -1,0 +1,11 @@
+{
+  "Home": {
+    "empty": "Nenhum post publicado."
+  },
+  "Post": {
+    "back": "Voltar aos posts"
+  },
+  "LanguageSwitcher": {
+    "label": "Idioma"
+  }
+}
