@@ -38,7 +38,7 @@ The business rules and naming convention below reflect approved scope. This docu
 
 ## Terminology and implementation boundaries
 
-- Use Post for the domain entity. Article may be used as reader-facing copy or a localized public route segment.
+- Use Post for the domain entity and post/posts in reader-facing and administrative copy in both Portuguese and English. Use the shared posts public route segment (/pt/posts/[slug], /en/posts/[slug]); slugs remain localized. Do not use Article or Artigo as alternative product terms.
 - Use Tag, not Category, unless a separate classification concept is intentionally introduced.
 - Use Locale, LOCALES and locale consistently for editorial content selection, persistence, API and frontend internationalization. A BCP 47 language tag can carry a regional subtag (pt-BR); no independent language/region hierarchy is needed.
 - Use translations for the collection of locale-specific content. LOCALES denotes the supported identifier set, not the translations themselves.
