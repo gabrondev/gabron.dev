@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 import { getPublishedPostBySlug } from '@/post/api/posts';
+import { DEFAULT_LOCALE } from '@/i18n/locale';
 
 interface PostPageProps {
   params: Promise<{
@@ -12,7 +13,7 @@ interface PostPageProps {
 export default async function PostPage({ params }: PostPageProps) {
   const { slug } = await params;
 
-  const post = await getPublishedPostBySlug(slug);
+  const post = await getPublishedPostBySlug(slug, DEFAULT_LOCALE);
 
   if (!post) {
     notFound();
