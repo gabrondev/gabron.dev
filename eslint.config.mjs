@@ -5,6 +5,7 @@ import globals from 'globals';
 import nextVitals from 'eslint-config-next/core-web-vitals';
 import nextTypescript from 'eslint-config-next/typescript';
 import prettier from 'eslint-config-prettier/flat';
+import { fileURLToPath } from 'node:url';
 
 export default defineConfig(
   globalIgnores([
@@ -38,7 +39,7 @@ export default defineConfig(
     extends: [nextVitals, nextTypescript],
     settings: {
       next: {
-        rootDir: 'frontend/',
+        rootDir: fileURLToPath(new URL('./frontend', import.meta.url)),
       },
     },
   },
