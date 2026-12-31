@@ -7,5 +7,11 @@
   },
   "LanguageSwitcher": {
     "label": "Idioma"
+  },
+  "ThemeSwitcher": {
+    "light": "Claro",
+    "dark": "Escuro",
+    "system": "Sistema",
+    "changeTheme": "Tema atual: {current}. Alternar para {next}."
   }
 }
