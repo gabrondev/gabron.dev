@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 
 import { getPathname, Link } from '@/i18n/navigation';
 import { getPublishedPostBySlug } from '@/post/api/posts';
-import LanguageSwitcher from '@/i18n/language-switcher';
+import BlogShell from '@/components/blog-shell';
 
 export default async function PostPage({ params }: PageProps<'/[locale]/posts/[slug]'>) {
   const { slug } = await params;
@@ -20,36 +20,22 @@ export default async function PostPage({ params }: PageProps<'/[locale]/posts/[s
   }
 
   return (
-    <main className="mx-auto max-w-3xl px-6 py-12">
-      <nav className="flex items-center justify-between">
-        <Link href="/" className="text-sm hover:underline">
-          {t('back')}
-        </Link>
-
-        <LanguageSwitcher
-          currentLocale={locale}
-          hrefs={{
-            'pt-BR': getPathname({
-              locale: 'pt-BR',
-              href: {
-                pathname: '/posts/[slug]',
-                params: {
-                  slug: post.alternates['pt-BR'],
-                },
-              },
-            }),
-            en: getPathname({
-              locale: 'en',
-              href: {
-                pathname: '/posts/[slug]',
-                params: {
-                  slug: post.alternates.en,
-                },
-              },
-            }),
-          }}
-        />
-      </nav>
+    <BlogShell
+      currentLocale={locale}
+      hrefs={{
+        'pt-BR': getPathname({
+          locale: 'pt-BR',
+          href: { pathname: '/posts/[slug]', params: { slug: post.alternates['pt-BR'] } },
+        }),
+        en: getPathname({
+          locale: 'en',
+          href: { pathname: '/posts/[slug]', params: { slug: post.alternates.en } },
+        }),
+      }}
+    >
+      <Link href={'/'} className="text-sm hover:underline">
+        {t('back')}
+      </Link>
 
       <article className="mt-8">
         <header className="mb-8">
@@ -74,6 +60,6 @@ export default async function PostPage({ params }: PageProps<'/[locale]/posts/[s
 
         <pre className="whitespace-pre-wrap wrap-break-word">{post.content}</pre>
       </article>
-    </main>
+    </BlogShell>
   );
 }

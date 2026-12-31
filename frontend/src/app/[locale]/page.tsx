@@ -2,7 +2,7 @@ import { getFormatter, getLocale, getTranslations } from 'next-intl/server';
 
 import { getPathname, Link } from '@/i18n/navigation';
 import { getPublishedPosts } from '@/post/api/posts';
-import LanguageSwitcher from '@/i18n/language-switcher';
+import BlogShell from '@/components/blog-shell';
 
 export default async function Home() {
   const locale = await getLocale();
@@ -12,25 +12,14 @@ export default async function Home() {
   const posts = await getPublishedPosts(locale);
 
   return (
-    <main className="mx-auto max-w-3xl px-6 py-12">
-      <header className="mb-8 flex items-center justify-between">
-        <h1 className="text-3xl font-bold">Gabron.dev</h1>
-
-        <LanguageSwitcher
-          currentLocale={locale}
-          hrefs={{
-            'pt-BR': getPathname({
-              locale: 'pt-BR',
-              href: '/',
-            }),
-            en: getPathname({
-              locale: 'en',
-              href: '/',
-            }),
-          }}
-        />
-      </header>
-
+    <BlogShell
+      currentLocale={locale}
+      hrefs={{
+        'pt-BR': getPathname({ locale: 'pt-BR', href: '/' }),
+        en: getPathname({ locale: 'en', href: '/' }),
+      }}
+    >
+      <h1 className="sr-only">Posts</h1>
       {posts.length === 0 && <p>{t('empty')}</p>}
 
       <ul className="space-y-8">
@@ -68,6 +57,6 @@ export default async function Home() {
           </li>
         ))}
       </ul>
-    </main>
+    </BlogShell>
   );
 }
