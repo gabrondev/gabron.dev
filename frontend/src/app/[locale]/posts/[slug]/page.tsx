@@ -1,13 +1,10 @@
-import { IconArrowLeft } from '@tabler/icons-react';
-
 import { getFormatter, getLocale, getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
-
-import { getPathname, Link } from '@/i18n/navigation';
+import { getPathname } from '@/i18n/navigation';
 import { getPublishedPostBySlug } from '@/post/api/posts';
 import PostTagList from '@/post/components/post-tag-list';
-
 import BlogShell from '@/components/blog-shell';
+import BackLink from '@/shared/components/back-link';
 
 export default async function PostPage({ params }: PageProps<'/[locale]/posts/[slug]'>) {
   const { slug } = await params;
@@ -54,13 +51,7 @@ export default async function PostPage({ params }: PageProps<'/[locale]/posts/[s
         }),
       }}
     >
-      <Link
-        href="/"
-        className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground hover:underline focus-visible:underline"
-      >
-        <IconArrowLeft size={16} stroke={1.75} aria-hidden="true" />
-        {t('back')}
-      </Link>
+      <BackLink href="/" label={t('back')} />
 
       <article className="mt-8">
         <header className="mb-8 border-b border-border pb-8">

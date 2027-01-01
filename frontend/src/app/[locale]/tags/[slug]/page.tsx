@@ -1,12 +1,10 @@
 import { getLocale, getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
-
-import { getPathname, Link } from '@/i18n/navigation';
-
+import { getPathname } from '@/i18n/navigation';
 import { getPublicTagBySlug } from '@/tag/api/tags';
 import ChronologicalPostList from '@/post/components/chronological-post-list';
-
 import BlogShell from '@/components/blog-shell';
+import BackLink from '@/shared/components/back-link';
 
 export default async function TagPage({ params }: PageProps<'/[locale]/tags/[slug]'>) {
   const { slug } = await params;
@@ -41,9 +39,7 @@ export default async function TagPage({ params }: PageProps<'/[locale]/tags/[slu
         }),
       }}
     >
-      <Link href="/tags" className="mb-8 inline-block text-sm hover:underline">
-        {t('back')}
-      </Link>
+      <BackLink href="/tags" label={t('back')} className="mb-8" />
 
       <h1 className="mb-12 text-3xl font-bold tracking-tight">{tag.name}</h1>
 

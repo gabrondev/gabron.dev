@@ -2,8 +2,7 @@
 
 import { IconAlertCircle } from '@tabler/icons-react';
 import { useTranslations } from 'next-intl';
-
-import { Link } from '@/i18n/navigation';
+import BackLink from '@/shared/components/back-link';
 
 interface ErrorPageProps {
   retry: () => void;
@@ -30,17 +29,12 @@ export default function ErrorPage({ retry }: ErrorPageProps) {
           <button
             type="button"
             onClick={retry}
-            className="rounded-md bg-accent px-4 py-2 text-sm font-medium text-accent-foreground transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="rounded-md bg-accent px-4 py-2 text-sm font-medium text-accent-foreground transition-opacity hover:opacity-90"
           >
             {t('retry')}
           </button>
 
-          <Link
-            href="/"
-            className="text-sm text-muted-foreground hover:text-foreground hover:underline focus-visible:underline"
-          >
-            {t('back')}
-          </Link>
+          <BackLink href="/" label={t('back')} />
         </div>
       </section>
     </main>

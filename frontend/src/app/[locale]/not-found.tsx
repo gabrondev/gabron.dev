@@ -1,9 +1,7 @@
-import { IconArrowLeft } from '@tabler/icons-react';
 import { getLocale, getTranslations } from 'next-intl/server';
-
-import { getPathname, Link } from '@/i18n/navigation';
-
+import { getPathname } from '@/i18n/navigation';
 import BlogShell from '@/components/blog-shell';
+import BackLink from '@/shared/components/back-link';
 
 export default async function NotFound() {
   const locale = await getLocale();
@@ -31,14 +29,7 @@ export default async function NotFound() {
 
         <p className="mt-4 leading-relaxed text-muted-foreground">{t('description')}</p>
 
-        <Link
-          href="/"
-          className="mt-8 inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground hover:underline focus-visible:underline"
-        >
-          <IconArrowLeft size={16} stroke={1.75} aria-hidden="true" />
-
-          {t('back')}
-        </Link>
+        <BackLink href="/" label={t('back')} className="mt-8" />
       </section>
     </BlogShell>
   );

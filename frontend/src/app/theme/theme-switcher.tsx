@@ -41,8 +41,6 @@ export default function ThemeSwitcher() {
         inline-flex size-10 shrink-0 items-center justify-center
         rounded-md text-muted-foreground transition-colors
         hover:bg-surface hover:text-foreground
-        focus-visible:outline-2 focus-visible:outline-offset-2
-        focus-visible:outline-accent
         disabled:opacity-50
       "
     >
