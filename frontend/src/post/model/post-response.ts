@@ -1,11 +1,5 @@
 import type { Locale } from '@/i18n/locale';
-
-export interface TagReferenceResponse {
-  id: string;
-  name: string;
-  slug: string;
-  alternates: Record<Locale, string>;
-}
+import type { TagReferenceResponse } from '@/tag/model/tag-response';
 
 export interface PostListItemResponse {
   id: string;

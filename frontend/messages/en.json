@@ -5,6 +5,19 @@
   "Post": {
     "back": "Back to posts"
   },
+  "Tags": {
+    "title": "Tags",
+    "empty": "No tags available.",
+    "postCount": "{count, plural, one {# post} other {# posts}}"
+  },
+  "Tag": {
+    "back": "All tags"
+  },
+  "Navigation": {
+    "label": "Main navigation",
+    "posts": "Posts",
+    "tags": "Tags"
+  },
   "LanguageSwitcher": {
     "label": "Language"
   },

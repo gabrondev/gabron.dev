@@ -51,11 +51,23 @@ export default async function PostPage({ params }: PageProps<'/[locale]/posts/[s
             })}
           </time>
 
-          <ul className="mt-3 flex flex-wrap gap-3 text-sm">
-            {post.tags.map((tag) => (
-              <li key={tag.id}>#{tag.name}</li>
-            ))}
-          </ul>
+          {post.tags.length > 0 && (
+            <ul className="mt-3 flex flex-wrap gap-3 text-sm">
+              {post.tags.map((tag) => (
+                <li key={tag.id}>
+                  <Link
+                    href={{
+                      pathname: '/tags/[slug]',
+                      params: { slug: tag.slug },
+                    }}
+                    className="hover:underline focus-visible:underline"
+                  >
+                    #{tag.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
         </header>
 
         <pre className="whitespace-pre-wrap wrap-break-word">{post.content}</pre>

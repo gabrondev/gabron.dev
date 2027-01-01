@@ -5,6 +5,19 @@
   "Post": {
     "back": "Voltar aos posts"
   },
+  "Tags": {
+    "title": "Tags",
+    "empty": "Nenhuma tag disponível",
+    "postCount": "{count, plural, one {# post} other {# posts}}"
+  },
+  "Tag": {
+    "back": "Todas as tags"
+  },
+  "Navigation": {
+    "label": "Navegação principal",
+    "posts": "Posts",
+    "tags": "Tags"
+  },
   "LanguageSwitcher": {
     "label": "Idioma"
   },

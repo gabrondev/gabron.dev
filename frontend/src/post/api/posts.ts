@@ -2,16 +2,7 @@ import 'server-only';
 
 import type { Locale } from '@/i18n/locale';
 import type { PostListItemResponse, PostDetailsResponse } from '../model/post-response';
-
-function getApiUrl(): string {
-  const apiUrl = process.env.API_URL;
-
-  if (!apiUrl) {
-    throw new Error('API_URL is not defined.');
-  }
-
-  return apiUrl.replace(/\/+$/, '');
-}
+import { getApiUrl } from '@/shared/api/get-api-url';
 
 export async function getPublishedPosts(locale: Locale): Promise<PostListItemResponse[]> {
   const url = new URL(`${getApiUrl()}/posts`);
