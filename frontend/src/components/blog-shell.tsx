@@ -1,19 +1,25 @@
+import type { ReactNode } from 'react';
 import type { Locale } from '@/i18n/locale';
-import { ReactNode } from 'react';
-import SiteHeader from './site-header';
+
+import SiteHeader, { type BlogPage } from './site-header';
 import SiteFooter from './site-footer';
 
 interface BlogShellProps {
   children: ReactNode;
+  currentPage: BlogPage;
   currentLocale: Locale;
   hrefs: Record<Locale, string>;
 }
 
-export default function BlogShell({ children, currentLocale, hrefs }: BlogShellProps) {
+export default function BlogShell({ children, currentPage, currentLocale, hrefs }: BlogShellProps) {
   return (
     <div className="flex min-h-dvh flex-col">
-      <SiteHeader currentLocale={currentLocale} hrefs={hrefs} />
-      <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-12">{children}</main>
+      <SiteHeader currentPage={currentPage} currentLocale={currentLocale} hrefs={hrefs} />
+
+      <main className="viewport-aligned flex-1">
+        <div className="mx-auto w-full max-w-3xl px-6 py-12">{children}</div>
+      </main>
+
       <SiteFooter />
     </div>
   );

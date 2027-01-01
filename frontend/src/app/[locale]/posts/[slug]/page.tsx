@@ -21,15 +21,22 @@ export default async function PostPage({ params }: PageProps<'/[locale]/posts/[s
 
   return (
     <BlogShell
+      currentPage="/posts/[slug]"
       currentLocale={locale}
       hrefs={{
         'pt-BR': getPathname({
           locale: 'pt-BR',
-          href: { pathname: '/posts/[slug]', params: { slug: post.alternates['pt-BR'] } },
+          href: {
+            pathname: '/posts/[slug]',
+            params: { slug: post.alternates['pt-BR'] },
+          },
         }),
         en: getPathname({
           locale: 'en',
-          href: { pathname: '/posts/[slug]', params: { slug: post.alternates.en } },
+          href: {
+            pathname: '/posts/[slug]',
+            params: { slug: post.alternates.en },
+          },
         }),
       }}
     >

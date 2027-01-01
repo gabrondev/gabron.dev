@@ -14,6 +14,7 @@ export default async function Home() {
 
   return (
     <BlogShell
+      currentPage="/"
       currentLocale={locale}
       hrefs={{
         'pt-BR': getPathname({

@@ -13,6 +13,7 @@ export default async function TagsPage() {
 
   return (
     <BlogShell
+      currentPage="/tags"
       currentLocale={locale}
       hrefs={{
         'pt-BR': getPathname({

@@ -40,4 +40,9 @@
   body {
     @apply bg-background text-foreground font-sans antialiased;
   }
+
+  /* Solution to scrollbar gutter in pages that are smaller then the viewport */
+  .viewport-aligned {
+    padding-inline-start: max(0px, calc(100vw - 100%));
+  }
 }

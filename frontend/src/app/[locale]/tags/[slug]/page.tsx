@@ -22,24 +22,21 @@ export default async function TagPage({ params }: PageProps<'/[locale]/tags/[slu
 
   return (
     <BlogShell
+      currentPage="/tags/[slug]"
       currentLocale={locale}
       hrefs={{
         'pt-BR': getPathname({
           locale: 'pt-BR',
           href: {
             pathname: '/tags/[slug]',
-            params: {
-              slug: tag.alternates['pt-BR'],
-            },
+            params: { slug: tag.alternates['pt-BR'] },
           },
         }),
         en: getPathname({
           locale: 'en',
           href: {
             pathname: '/tags/[slug]',
-            params: {
-              slug: tag.alternates.en,
-            },
+            params: { slug: tag.alternates.en },
           },
         }),
       }}

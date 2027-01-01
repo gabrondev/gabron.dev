@@ -16,7 +16,8 @@
   "Navigation": {
     "label": "Main navigation",
     "posts": "Posts",
-    "tags": "Tags"
+    "tags": "Tags",
+    "about": "About"
   },
   "LanguageSwitcher": {
     "label": "Language"
@@ -24,7 +25,6 @@
   "ThemeSwitcher": {
     "light": "Light",
     "dark": "Dark",
-    "system": "System",
     "changeTheme": "Current theme: {current}. Switch to {next}."
   },
   "About": {

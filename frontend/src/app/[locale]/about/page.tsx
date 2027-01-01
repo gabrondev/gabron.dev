@@ -1,5 +1,3 @@
-import { ExternalLink } from 'lucide-react';
-
 import { getLocale, getTranslations } from 'next-intl/server';
 import { getPathname } from '@/i18n/navigation';
 
@@ -11,6 +9,7 @@ export default async function AboutPage() {
 
   return (
     <BlogShell
+      currentPage="/about"
       currentLocale={locale}
       hrefs={{
         'pt-BR': getPathname({
@@ -32,18 +31,6 @@ export default async function AboutPage() {
 
         <p className="leading-relaxed">{t('blogDescription')}</p>
       </section>
-
-      <div className="mt-8 border-t border-border pt-6">
-        <a
-          href="https://github.com/gabrondev"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground hover:underline"
-        >
-          GitHub
-          <ExternalLink size={14} aria-hidden="true" />
-        </a>
-      </div>
     </BlogShell>
   );
 }
