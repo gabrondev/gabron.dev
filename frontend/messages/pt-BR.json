@@ -26,5 +26,11 @@
     "dark": "Escuro",
     "system": "Sistema",
     "changeTheme": "Tema atual: {current}. Alternar para {next}."
+  },
+  "About": {
+    "title": "Olá, eu sou o Gabriel.",
+    "introduction": "Sou formado em Engenharia da Computação e tenho interesse em desenvolvimento de software, arquitetura e bancos de dados.",
+    "blogTitle": "Sobre o blog",
+    "blogDescription": "Criei este espaço para documentar o que aprendo, consolidar meus estudos e compartilhar experiências práticas com tecnologia e desenvolvimento de software."
   }
 }

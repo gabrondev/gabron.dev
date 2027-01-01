@@ -26,5 +26,11 @@
     "dark": "Dark",
     "system": "System",
     "changeTheme": "Current theme: {current}. Switch to {next}."
+  },
+  "About": {
+    "title": "Hi, I'm Gabriel.",
+    "introduction": "I have a degree in Computer Engineering and an interest in software development, architecture, and databases.",
+    "blogTitle": "About the blog",
+    "blogDescription": "I created this space to document what I learn, deepen my knowledge, and share practical experiences in technology and software development."
   }
 }
