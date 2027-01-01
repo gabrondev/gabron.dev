@@ -1,7 +1,11 @@
 import { Controller, Get, Inject, NotFoundException, Param, Query } from '@nestjs/common';
+
 import { GetPublishedPostBySlug, ListPublishedPosts } from '@gabron/core';
-import type { PostListItemDto, PostResponseDto } from './dto/post-response-dto.js';
-import { toPostListItemDto, toPostResponseDto } from './mapper/post-response.mapper.js';
+
+import type { PostListItemDto, PostDetailsDto } from './dto/post-response-dto.js';
+
+import { toPostListItemDto, toPostDetailsDto } from './mapper/post-response.mapper.js';
+
 import { parseLocale } from '../shared/http/parse-locale.js';
 
 @Controller('posts')
@@ -17,6 +21,7 @@ export class PostController {
   @Get()
   async findAll(@Query('locale') value: unknown): Promise<PostListItemDto[]> {
     const locale = parseLocale(value);
+
     const posts = await this.listPublishedPosts.execute();
 
     return posts.map((post) => toPostListItemDto(post, locale));
@@ -26,14 +31,15 @@ export class PostController {
   async findBySlug(
     @Param('slug') slug: string,
     @Query('locale') value: unknown,
-  ): Promise<PostResponseDto> {
+  ): Promise<PostDetailsDto> {
     const locale = parseLocale(value);
+
     const post = await this.getPublishedPostBySlug.execute(slug, locale);
 
     if (!post) {
       throw new NotFoundException('Post not found.');
     }
 
-    return toPostResponseDto(post, locale);
+    return toPostDetailsDto(post, locale);
   }
 }

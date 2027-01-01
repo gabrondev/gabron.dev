@@ -1,4 +1,4 @@
-import { Tag, type PostProps } from '../../src/index.ts';
+import { Tag, type PostProps, type PublishedPostListItem } from '../../src/index.ts';
 
 export function createPostProps(overrides: Partial<PostProps> = {}): PostProps {
   return {
@@ -36,6 +36,39 @@ export function createPostProps(overrides: Partial<PostProps> = {}): PostProps {
         },
       }),
     ],
+    ...overrides,
+  };
+}
+
+export function createPublishedPostListItem(
+  overrides: Partial<PublishedPostListItem> = {},
+): PublishedPostListItem {
+  const post = createPostProps();
+
+  const ptBr = post.translations['pt-BR'];
+  const en = post.translations.en;
+
+  if (!ptBr.slug || !en.slug || !post.publishedAt) {
+    throw new Error('Test fixture requires a published post.');
+  }
+
+  return {
+    id: post.id,
+    translations: {
+      'pt-BR': {
+        title: ptBr.title,
+        slug: ptBr.slug,
+        description: ptBr.description,
+      },
+      en: {
+        title: en.title,
+        slug: en.slug,
+        description: en.description,
+      },
+    },
+    publishedAt: post.publishedAt,
+    updatedAt: post.updatedAt,
+    tags: post.tags,
     ...overrides,
   };
 }

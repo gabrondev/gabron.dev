@@ -1,6 +1,6 @@
 import type { Localized } from '@gabron/core';
 
-export interface TagResponseDto {
+export interface TagReferenceDto {
   id: string;
   name: string;
   slug: string;

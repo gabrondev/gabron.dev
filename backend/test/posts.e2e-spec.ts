@@ -16,8 +16,32 @@ const postInclude = {
   },
 } as const;
 
+const postListItemSelect = {
+  id: true,
+  status: true,
+  publishedAt: true,
+  updatedAt: true,
+  translations: {
+    select: {
+      locale: true,
+      title: true,
+      slug: true,
+      description: true,
+    },
+  },
+  tags: {
+    include: {
+      translations: true,
+    },
+  },
+} as const;
+
 type PostRow = Prisma.PostGetPayload<{
   include: typeof postInclude;
+}>;
+
+type PostListItemRow = Prisma.PostGetPayload<{
+  select: typeof postListItemSelect;
 }>;
 
 const postId = '550e8400-e29b-41d4-a716-446655440001';
@@ -70,6 +94,20 @@ const post = {
   ],
 } satisfies PostRow;
 
+const postListItem = {
+  id: post.id,
+  status: post.status,
+  publishedAt: post.publishedAt,
+  updatedAt: post.updatedAt,
+  translations: post.translations.map(({ locale, title, slug, description }) => ({
+    locale,
+    title,
+    slug,
+    description,
+  })),
+  tags: post.tags,
+} satisfies PostListItemRow;
+
 const scenarios = [
   {
     locale: 'pt-BR',
@@ -87,7 +125,7 @@ const scenarios = [
 
 type Scenario = (typeof scenarios)[number];
 
-function createExpectedSummary(scenario: Scenario) {
+function createExpectedPostListItem(scenario: Scenario) {
   return {
     id: post.id,
     locale: scenario.locale,
@@ -116,7 +154,8 @@ function createExpectedSummary(scenario: Scenario) {
 
 const prismaMock = {
   post: {
-    findMany: vi.fn<(args: Prisma.PostFindManyArgs) => Promise<PostRow[]>>(),
+    findMany: vi.fn<(args: Prisma.PostFindManyArgs) => Promise<PostListItemRow[]>>(),
+
     findFirst: vi.fn<(args: Prisma.PostFindFirstArgs) => Promise<PostRow | null>>(),
   },
 };
@@ -149,13 +188,13 @@ describe('Posts (HTTP)', () => {
   describe.each(scenarios)('Locale: $locale', (scenario) => {
     describe('GET /posts', () => {
       it('should return localized published posts', async () => {
-        prismaMock.post.findMany.mockResolvedValue([post]);
+        prismaMock.post.findMany.mockResolvedValue([postListItem]);
 
         await request(app.getHttpServer())
           .get('/posts')
           .query({ locale: scenario.locale })
           .expect(200)
-          .expect([createExpectedSummary(scenario)]);
+          .expect([createExpectedPostListItem(scenario)]);
 
         expect(prismaMock.post.findMany).toHaveBeenCalledExactlyOnceWith({
           where: {
@@ -164,7 +203,7 @@ describe('Posts (HTTP)', () => {
           orderBy: {
             publishedAt: 'desc',
           },
-          include: postInclude,
+          select: postListItemSelect,
         });
       });
 
@@ -186,7 +225,7 @@ describe('Posts (HTTP)', () => {
           .query({ locale: scenario.locale })
           .expect(200)
           .expect({
-            ...createExpectedSummary(scenario),
+            ...createExpectedPostListItem(scenario),
             content: scenario.translation.content,
           });
 

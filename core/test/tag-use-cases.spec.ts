@@ -2,16 +2,15 @@ import { describe, expect, it, vi } from 'vitest';
 
 import {
   LOCALES,
-  Post,
   Tag,
   ListPublicTags,
   GetPublicTagBySlug,
   type TagRepository,
-  type PublicTagSummary,
+  type PublicTagListItem,
   type PublicTagDetails,
 } from '../src/index.ts';
 
-import { createPostProps } from './fixtures/post.ts';
+import { createPublishedPostListItem } from './fixtures/post.ts';
 
 function createRepositoryMock() {
   return {
@@ -49,12 +48,12 @@ const backendTag = new Tag({
   },
 });
 
-const learningSummary: PublicTagSummary = {
+const learningListItem: PublicTagListItem = {
   tag: learningTag,
   publishedPostCount: 3,
 };
 
-const backendSummary: PublicTagSummary = {
+const backendListItem: PublicTagListItem = {
   tag: backendTag,
   publishedPostCount: 5,
 };
@@ -64,7 +63,9 @@ describe.each(LOCALES)('ListPublicTags: %s', (locale) => {
     const repository = createRepositoryMock();
 
     const expected =
-      locale === 'pt-BR' ? [learningSummary, backendSummary] : [backendSummary, learningSummary];
+      locale === 'pt-BR'
+        ? [learningListItem, backendListItem]
+        : [backendListItem, learningListItem];
 
     const unordered = [...expected].reverse();
 
@@ -81,7 +82,7 @@ describe.each(LOCALES)('ListPublicTags: %s', (locale) => {
   it('should not mutate the repository result', async () => {
     const repository = createRepositoryMock();
 
-    const tags = [learningSummary, backendSummary];
+    const tags = [learningListItem, backendListItem];
     const original = [...tags];
 
     repository.findAllPublic.mockResolvedValue(tags);
@@ -108,11 +109,9 @@ describe.each(LOCALES)('GetPublicTagBySlug: %s', (locale) => {
   it('should return the public tag matching the slug and locale', async () => {
     const repository = createRepositoryMock();
 
-    const post = new Post(
-      createPostProps({
-        tags: [learningTag],
-      }),
-    );
+    const post = createPublishedPostListItem({
+      tags: [learningTag],
+    });
 
     const details: PublicTagDetails = {
       tag: learningTag,
@@ -122,13 +121,11 @@ describe.each(LOCALES)('GetPublicTagBySlug: %s', (locale) => {
     repository.findPublicBySlug.mockResolvedValue(details);
 
     const useCase = new GetPublicTagBySlug(repository);
-
     const slug = learningTag.translations[locale].slug;
 
     const result = await useCase.execute(slug, locale);
 
     expect(result).toEqual(details);
-
     expect(repository.findPublicBySlug).toHaveBeenCalledExactlyOnceWith(slug, locale);
   });
 
@@ -141,7 +138,6 @@ describe.each(LOCALES)('GetPublicTagBySlug: %s', (locale) => {
     const result = await useCase.execute(slug, locale);
 
     expect(result).toBeNull();
-
     expect(repository.findPublicBySlug).toHaveBeenCalledExactlyOnceWith(slug, locale);
   });
 

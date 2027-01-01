@@ -1,13 +1,16 @@
 import { Inject, Injectable } from '@nestjs/common';
 
-import type { Locale, TagRepository, PublicTagSummary, PublicTagDetails } from '@gabron/core';
+import type { Locale, TagRepository, PublicTagListItem, PublicTagDetails } from '@gabron/core';
 
 import { PrismaService } from '../../database/prisma.service.js';
 import { PRISMA_LOCALES } from '../../database/prisma-locale.js';
 
 import { tagInclude, toDomainTag } from '../mapper/prisma-tag.mapper.js';
 
-import { postInclude, toDomainPost } from '../../post/mapper/prisma-post.mapper.js';
+import {
+  postListItemSelect,
+  toPublishedPostListItem,
+} from '../../post/mapper/prisma-post.mapper.js';
 
 import type { Prisma } from '../../generated/prisma/client.js';
 
@@ -22,7 +25,7 @@ export class PrismaTagRepository implements TagRepository {
     private readonly prisma: PrismaService,
   ) {}
 
-  async findAllPublic(): Promise<PublicTagSummary[]> {
+  async findAllPublic(): Promise<PublicTagListItem[]> {
     const tags = await this.prisma.tag.findMany({
       where: {
         posts: {
@@ -67,7 +70,7 @@ export class PrismaTagRepository implements TagRepository {
           orderBy: {
             publishedAt: 'desc',
           },
-          include: postInclude,
+          select: postListItemSelect,
         },
       },
     });
@@ -78,7 +81,7 @@ export class PrismaTagRepository implements TagRepository {
 
     return {
       tag: toDomainTag(tag),
-      posts: tag.posts.map(toDomainPost),
+      posts: tag.posts.map(toPublishedPostListItem),
     };
   }
 }

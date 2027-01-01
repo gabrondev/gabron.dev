@@ -1,7 +1,7 @@
-import { Locale, Tag } from '@gabron/core';
-import { TagResponseDto } from '../dto/tag-response-dto.js';
+import type { Locale, Tag } from '@gabron/core';
+import type { TagReferenceDto } from '../dto/tag-response-dto.js';
 
-export function toTagResponseDto(tag: Tag, locale: Locale): TagResponseDto {
+export function toTagReferenceDto(tag: Tag, locale: Locale): TagReferenceDto {
   const translation = tag.translations[locale];
 
   return {

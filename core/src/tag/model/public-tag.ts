@@ -1,12 +1,12 @@
 import type { Tag } from './tag.ts';
-import type { Post } from '../../post/model/post.ts';
+import { PublishedPostListItem } from '../../post/model/published-post-list-item.ts';
 
-export interface PublicTagSummary {
+export interface PublicTagListItem {
   readonly tag: Tag;
   readonly publishedPostCount: number;
 }
 
 export interface PublicTagDetails {
   readonly tag: Tag;
-  readonly posts: readonly Post[];
+  readonly posts: readonly PublishedPostListItem[];
 }

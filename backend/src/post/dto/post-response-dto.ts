@@ -1,5 +1,5 @@
 import type { Locale, Localized } from '@gabron/core';
-import { TagResponseDto } from '../../tag/dto/tag-response-dto.js';
+import type { TagReferenceDto } from '../../tag/dto/tag-response-dto.js';
 
 export interface PostListItemDto {
   id: string;
@@ -10,9 +10,9 @@ export interface PostListItemDto {
   alternates: Localized<string>;
   publishedAt: string;
   updatedAt: string;
-  tags: TagResponseDto[];
+  tags: TagReferenceDto[];
 }
 
-export interface PostResponseDto extends PostListItemDto {
+export interface PostDetailsDto extends PostListItemDto {
   content: string;
 }

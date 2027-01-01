@@ -1,7 +1,12 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { Post, type PostRepository, type Locale } from '@gabron/core';
+import type { Post, PostRepository, Locale, PublishedPostListItem } from '@gabron/core';
 import { PrismaService } from '../../database/prisma.service.js';
-import { postInclude, toDomainPost } from '../mapper/prisma-post.mapper.js';
+import {
+  postInclude,
+  postListItemSelect,
+  toDomainPost,
+  toPublishedPostListItem,
+} from '../mapper/prisma-post.mapper.js';
 import { PRISMA_LOCALES } from '../../database/prisma-locale.js';
 
 @Injectable()
@@ -11,7 +16,7 @@ export class PrismaPostRepository implements PostRepository {
     private readonly prisma: PrismaService,
   ) {}
 
-  async findAllPublished(): Promise<Post[]> {
+  async findAllPublished(): Promise<PublishedPostListItem[]> {
     const posts = await this.prisma.post.findMany({
       where: {
         status: 'PUBLISHED',
@@ -19,10 +24,10 @@ export class PrismaPostRepository implements PostRepository {
       orderBy: {
         publishedAt: 'desc',
       },
-      include: postInclude,
+      select: postListItemSelect,
     });
 
-    return posts.map((post) => toDomainPost(post));
+    return posts.map(toPublishedPostListItem);
   }
 
   async findPublishedBySlug(slug: string, locale: Locale): Promise<Post | null> {

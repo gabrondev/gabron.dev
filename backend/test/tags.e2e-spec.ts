@@ -11,8 +11,19 @@ const tagInclude = {
   translations: true,
 } as const;
 
-const postInclude = {
-  translations: true,
+const postListItemSelect = {
+  id: true,
+  status: true,
+  publishedAt: true,
+  updatedAt: true,
+  translations: {
+    select: {
+      locale: true,
+      title: true,
+      slug: true,
+      description: true,
+    },
+  },
   tags: {
     include: tagInclude,
   },
@@ -22,18 +33,18 @@ type TagRow = Prisma.TagGetPayload<{
   include: typeof tagInclude;
 }>;
 
-type PostRow = Prisma.PostGetPayload<{
-  include: typeof postInclude;
+type PostListItemRow = Prisma.PostGetPayload<{
+  select: typeof postListItemSelect;
 }>;
 
-type TagSummaryRow = TagRow & {
+type TagListItemRow = TagRow & {
   _count: {
     posts: number;
   };
 };
 
 type TagDetailsRow = TagRow & {
-  posts: PostRow[];
+  posts: PostListItemRow[];
 };
 
 const learningTagId = '550e8400-e29b-41d4-a716-446655440000';
@@ -77,46 +88,41 @@ const backendTag = {
 } satisfies TagRow;
 
 const ptBrTranslation = {
-  postId,
   locale: 'PT_BR',
   title: 'Introdução ao TypeScript',
   slug: 'introducao-ao-typescript',
   description: 'Aprendendo os fundamentos do TypeScript.',
-  content: '# Introdução\n\nMeu primeiro post.',
 } as const;
 
 const enTranslation = {
-  postId,
   locale: 'EN',
   title: 'Introduction to TypeScript',
   slug: 'introduction-to-typescript',
   description: 'Learning the fundamentals of TypeScript.',
-  content: '# Introduction\n\nMy first post.',
 } as const;
 
 const post = {
   id: postId,
   status: 'PUBLISHED',
-  createdAt: new Date('2026-12-24T10:00:00Z'),
   updatedAt: new Date('2026-12-25T10:00:00Z'),
   publishedAt: new Date('2026-12-24T11:00:00Z'),
   translations: [ptBrTranslation, enTranslation],
   tags: [learningTag, backendTag],
-} satisfies PostRow;
+} satisfies PostListItemRow;
 
-const learningTagSummary = {
+const learningTagListItem = {
   ...learningTag,
   _count: {
     posts: 1,
   },
-} satisfies TagSummaryRow;
+} satisfies TagListItemRow;
 
-const backendTagSummary = {
+const backendTagListItem = {
   ...backendTag,
   _count: {
     posts: 3,
   },
-} satisfies TagSummaryRow;
+} satisfies TagListItemRow;
 
 const learningTagDetails = {
   ...learningTag,
@@ -130,7 +136,7 @@ const scenarios = [
     slug: 'aprendizado',
     alternateSlug: 'learning',
     translation: ptBrTranslation,
-    expectedOrder: [learningTagSummary, backendTagSummary],
+    expectedOrder: [learningTagListItem, backendTagListItem],
   },
   {
     locale: 'en',
@@ -138,7 +144,7 @@ const scenarios = [
     slug: 'learning',
     alternateSlug: 'aprendizado',
     translation: enTranslation,
-    expectedOrder: [backendTagSummary, learningTagSummary],
+    expectedOrder: [backendTagListItem, learningTagListItem],
   },
 ] as const;
 
@@ -146,6 +152,7 @@ type Scenario = (typeof scenarios)[number];
 
 function createExpectedTag(tag: TagRow, scenario: Scenario) {
   const ptBr = tag.translations.find((translation) => translation.locale === 'PT_BR');
+
   const en = tag.translations.find((translation) => translation.locale === 'EN');
 
   if (!ptBr || !en) {
@@ -165,14 +172,14 @@ function createExpectedTag(tag: TagRow, scenario: Scenario) {
   };
 }
 
-function createExpectedTagSummary(tag: TagSummaryRow, scenario: Scenario) {
+function createExpectedTagListItem(tag: TagListItemRow, scenario: Scenario) {
   return {
     ...createExpectedTag(tag, scenario),
     publishedPostCount: tag._count.posts,
   };
 }
 
-function createExpectedPostSummary(scenario: Scenario) {
+function createExpectedPostListItem(scenario: Scenario) {
   return {
     id: post.id,
     locale: scenario.locale,
@@ -213,7 +220,7 @@ function createExpectedDetailsQuery(slug: string, scenario: Scenario) {
         orderBy: {
           publishedAt: 'desc',
         },
-        include: postInclude,
+        select: postListItemSelect,
       },
     },
   };
@@ -221,7 +228,8 @@ function createExpectedDetailsQuery(slug: string, scenario: Scenario) {
 
 const prismaMock = {
   tag: {
-    findMany: vi.fn<(args: Prisma.TagFindManyArgs) => Promise<TagSummaryRow[]>>(),
+    findMany: vi.fn<(args: Prisma.TagFindManyArgs) => Promise<TagListItemRow[]>>(),
+
     findFirst: vi.fn<(args: Prisma.TagFindFirstArgs) => Promise<TagDetailsRow | null>>(),
   },
 };
@@ -254,13 +262,13 @@ describe('Tags (HTTP)', () => {
   describe.each(scenarios)('Locale: $locale', (scenario) => {
     describe('GET /tags', () => {
       it('should return localized public tags in alphabetical order', async () => {
-        prismaMock.tag.findMany.mockResolvedValue([learningTagSummary, backendTagSummary]);
+        prismaMock.tag.findMany.mockResolvedValue([learningTagListItem, backendTagListItem]);
 
         await request(app.getHttpServer())
           .get('/tags')
           .query({ locale: scenario.locale })
           .expect(200)
-          .expect(scenario.expectedOrder.map((tag) => createExpectedTagSummary(tag, scenario)));
+          .expect(scenario.expectedOrder.map((tag) => createExpectedTagListItem(tag, scenario)));
 
         expect(prismaMock.tag.findMany).toHaveBeenCalledExactlyOnceWith({
           where: {
@@ -295,7 +303,7 @@ describe('Tags (HTTP)', () => {
     });
 
     describe('GET /tags/:slug', () => {
-      it('should return the localized tag with published post summaries', async () => {
+      it('should return the localized tag with published post list items', async () => {
         prismaMock.tag.findFirst.mockResolvedValue(learningTagDetails);
 
         await request(app.getHttpServer())
@@ -304,7 +312,7 @@ describe('Tags (HTTP)', () => {
           .expect(200)
           .expect({
             ...createExpectedTag(learningTag, scenario),
-            posts: [createExpectedPostSummary(scenario)],
+            posts: [createExpectedPostListItem(scenario)],
           });
 
         expect(prismaMock.tag.findFirst).toHaveBeenCalledExactlyOnceWith(
