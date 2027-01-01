@@ -5,7 +5,8 @@
   "Post": {
     "back": "Back to posts",
     "publishedAt": "Published on",
-    "updatedAt": "Updated on"
+    "updatedAt": "Updated on",
+    "opensInNewTab": "Opens in a new tab"
   },
   "Tags": {
     "title": "Tags",

@@ -5,6 +5,7 @@ import { getPublishedPostBySlug } from '@/post/api/posts';
 import PostTagList from '@/post/components/post-tag-list';
 import BlogShell from '@/components/blog-shell';
 import BackLink from '@/shared/components/back-link';
+import PostContent from '@/post/components/post-content';
 
 export default async function PostPage({ params }: PageProps<'/[locale]/posts/[slug]'>) {
   const { slug } = await params;
@@ -76,7 +77,7 @@ export default async function PostPage({ params }: PageProps<'/[locale]/posts/[s
           <PostTagList tags={post.tags} className="mt-4" />
         </header>
 
-        <pre className="whitespace-pre-wrap wrap-break-word">{post.content}</pre>
+        <PostContent content={post.content} />
       </article>
     </BlogShell>
   );

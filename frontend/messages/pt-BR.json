@@ -5,7 +5,8 @@
   "Post": {
     "back": "Voltar aos posts",
     "publishedAt": "Publicado em",
-    "updatedAt": "Atualizado em"
+    "updatedAt": "Atualizado em",
+    "opensInNewTab": "Abre em uma nova aba"
   },
   "Tags": {
     "title": "Tags",
