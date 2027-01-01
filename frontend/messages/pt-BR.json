@@ -6,7 +6,12 @@
     "back": "Voltar aos posts",
     "publishedAt": "Publicado em",
     "updatedAt": "Atualizado em",
-    "opensInNewTab": "Abre em uma nova aba"
+    "opensInNewTab": "Abre em uma nova aba",
+    "scrollableTable": "Tabela com rolagem horizontal",
+    "copyCode": "Copiar código",
+    "codeCopied": "Copiado!",
+    "codeCopyError": "Falha ao copiar",
+    "plainText": "Texto puro"
   },
   "Tags": {
     "title": "Tags",

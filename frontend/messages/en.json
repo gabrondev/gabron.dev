@@ -6,7 +6,12 @@
     "back": "Back to posts",
     "publishedAt": "Published on",
     "updatedAt": "Updated on",
-    "opensInNewTab": "Opens in a new tab"
+    "opensInNewTab": "Opens in a new tab",
+    "scrollableTable": "Horizontally scrollable table",
+    "copyCode": "Copy code",
+    "codeCopied": "Copied!",
+    "codeCopyError": "Failed to copy",
+    "plainText": "Plain text"
   },
   "Tags": {
     "title": "Tags",
