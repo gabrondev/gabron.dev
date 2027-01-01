@@ -1,19 +1,6 @@
-import type { Locale, Post, Tag } from '@gabron/core';
-import type { PostListItemDto, PostResponseDto, TagResponseDto } from '../dto/post-response-dto.js';
-
-function toTagResponseDto(tag: Tag, locale: Locale): TagResponseDto {
-  const translation = tag.translations[locale];
-
-  return {
-    id: tag.id,
-    name: translation.name,
-    slug: translation.slug,
-    alternates: {
-      'pt-BR': tag.translations['pt-BR'].slug,
-      en: tag.translations.en.slug,
-    },
-  };
-}
+import type { Locale, Post } from '@gabron/core';
+import type { PostListItemDto, PostResponseDto } from '../dto/post-response-dto.js';
+import { toTagResponseDto } from '../../tag/mapper/tag-response.mapper.js';
 
 export function toPostListItemDto(post: Post, locale: Locale): PostListItemDto {
   if (post.status !== 'PUBLISHED' || !post.publishedAt) {

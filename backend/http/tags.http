@@ -1,0 +1,43 @@
+@baseUrl = http://localhost:3001
+
+### List public tags in Portuguese
+GET {{baseUrl}}/tags?locale=pt-BR
+
+### List public tags in English
+GET {{baseUrl}}/tags?locale=en
+
+### Get Portuguese tag
+GET {{baseUrl}}/tags/mock-m033-arquitetura?locale=pt-BR
+
+### Get English tag
+GET {{baseUrl}}/tags/mock-m033-architecture?locale=en
+
+### Reject locale mismatch
+GET {{baseUrl}}/tags/mock-m033-arquitetura?locale=en
+
+### Reject Portuguese tag with only draft posts
+GET {{baseUrl}}/tags/mock-m033-seguranca?locale=pt-BR
+
+### Reject English tag with only draft posts
+GET {{baseUrl}}/tags/mock-m033-security?locale=en
+
+### Reject tag without posts
+GET {{baseUrl}}/tags/mock-m033-mobile?locale=pt-BR
+
+### Reject non-existent tag
+GET {{baseUrl}}/tags/non-existent-tag?locale=en
+
+### Reject invalid slug
+GET {{baseUrl}}/tags/invalid--slug?locale=en
+
+### Reject unsupported locale
+GET {{baseUrl}}/tags?locale=es
+
+### Reject missing locale
+GET {{baseUrl}}/tags
+
+### Reject unsupported locale on tag details
+GET {{baseUrl}}/tags/mock-m033-architecture?locale=es
+
+### Reject missing locale on tag details
+GET {{baseUrl}}/tags/mock-m033-architecture

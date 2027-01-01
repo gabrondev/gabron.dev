@@ -1,11 +1,5 @@
 import type { Locale, Localized } from '@gabron/core';
-
-export interface TagResponseDto {
-  id: string;
-  name: string;
-  slug: string;
-  alternates: Localized<string>;
-}
+import { TagResponseDto } from '../../tag/dto/tag-response-dto.js';
 
 export interface PostListItemDto {
   id: string;

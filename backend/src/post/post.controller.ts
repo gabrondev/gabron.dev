@@ -1,15 +1,8 @@
-import {
-  BadRequestException,
-  Controller,
-  Get,
-  Inject,
-  NotFoundException,
-  Param,
-  Query,
-} from '@nestjs/common';
-import { GetPublishedPostBySlug, ListPublishedPosts, Locale, LOCALES } from '@gabron/core';
+import { Controller, Get, Inject, NotFoundException, Param, Query } from '@nestjs/common';
+import { GetPublishedPostBySlug, ListPublishedPosts } from '@gabron/core';
 import type { PostListItemDto, PostResponseDto } from './dto/post-response-dto.js';
 import { toPostListItemDto, toPostResponseDto } from './mapper/post-response.mapper.js';
+import { parseLocale } from '../shared/http/parse-locale.js';
 
 @Controller('posts')
 export class PostController {
@@ -23,7 +16,7 @@ export class PostController {
 
   @Get()
   async findAll(@Query('locale') value: unknown): Promise<PostListItemDto[]> {
-    const locale = this.parseLocale(value);
+    const locale = parseLocale(value);
     const posts = await this.listPublishedPosts.execute();
 
     return posts.map((post) => toPostListItemDto(post, locale));
@@ -34,7 +27,7 @@ export class PostController {
     @Param('slug') slug: string,
     @Query('locale') value: unknown,
   ): Promise<PostResponseDto> {
-    const locale = this.parseLocale(value);
+    const locale = parseLocale(value);
     const post = await this.getPublishedPostBySlug.execute(slug, locale);
 
     if (!post) {
@@ -42,17 +35,5 @@ export class PostController {
     }
 
     return toPostResponseDto(post, locale);
-  }
-
-  private parseLocale(value: unknown): Locale {
-    const locale = LOCALES.find((locale) => locale === value);
-
-    if (!locale) {
-      throw new BadRequestException(
-        `Invalid or missing locale. Supported locales: ${LOCALES.join(', ')}.`,
-      );
-    }
-
-    return locale;
   }
 }
