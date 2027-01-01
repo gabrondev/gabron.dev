@@ -38,32 +38,33 @@ export default async function SiteHeader({ currentPage, currentLocale, hrefs }: 
   ] as const;
 
   return (
-    <header className="viewport-aligned border-b border-border">
-      <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-x-4 gap-y-3 px-6 py-4">
-        <div className="flex min-w-0 flex-wrap items-center gap-x-6 gap-y-3">
-          <Link href="/" className="shrink-0 text-lg font-semibold">
-            gabron.dev
-          </Link>
+    <header className="viewport-aligned sticky top-0 z-50 border-b border-border bg-background shadow-xs">
+      <div className="mx-auto grid max-w-3xl grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 px-6 py-3 min-[420px]:flex min-[420px]:flex-wrap min-[420px]:gap-x-3 sm:gap-x-6 sm:py-4">
+        <Link href="/" className="col-span-2 justify-self-center text-lg font-semibold">
+          gabron.dev
+        </Link>
 
-          <nav aria-label={t('label')} className="flex flex-wrap items-center gap-4 text-sm">
-            {navigation.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={currentPage === item.href ? 'page' : undefined}
-                className={
-                  item.active
-                    ? 'font-medium text-accent focus-visible:underline'
-                    : 'text-muted-foreground hover:text-foreground hover:underline focus-visible:underline'
-                }
-              >
-                {item.label}
-              </Link>
-            ))}
-          </nav>
-        </div>
+        <nav
+          aria-label={t('label')}
+          className="flex flex-wrap items-center gap-3 text-sm min-[420px]:gap-2 sm:gap-4"
+        >
+          {navigation.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              aria-current={currentPage === item.href ? 'page' : undefined}
+              className={
+                item.active
+                  ? 'font-medium text-accent focus-visible:underline'
+                  : 'text-muted-foreground hover:text-foreground hover:underline focus-visible:underline'
+              }
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
 
-        <div className="ml-auto flex items-center gap-3">
+        <div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-3">
           <LanguageSwitcher currentLocale={currentLocale} hrefs={hrefs} />
 
           <ThemeSwitcher />

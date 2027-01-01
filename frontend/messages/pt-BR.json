@@ -3,7 +3,9 @@
     "empty": "Nenhum post publicado."
   },
   "Post": {
-    "back": "Voltar aos posts"
+    "back": "Voltar aos posts",
+    "publishedAt": "Publicado em",
+    "updatedAt": "Atualizado em"
   },
   "Tags": {
     "title": "Tags",

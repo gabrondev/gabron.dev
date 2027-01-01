@@ -3,7 +3,9 @@
     "empty": "No published posts."
   },
   "Post": {
-    "back": "Back to posts"
+    "back": "Back to posts",
+    "publishedAt": "Published on",
+    "updatedAt": "Updated on"
   },
   "Tags": {
     "title": "Tags",

@@ -2,6 +2,7 @@ import { getFormatter } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 
 import type { PostListItemResponse } from '../model/post-response';
+import PostTagList from './post-tag-list';
 
 interface ChronologicalPostListProps {
   posts: readonly PostListItemResponse[];
@@ -71,25 +72,7 @@ export default async function ChronologicalPostList({ posts }: ChronologicalPost
                             </Link>
                           </h4>
 
-                          {post.tags.length > 0 && (
-                            <ul className="mt-1 flex flex-wrap gap-x-2 gap-y-1 text-sm text-muted-foreground">
-                              {post.tags.map((tag, index) => (
-                                <li key={tag.id} className="flex items-center gap-2">
-                                  {index > 0 && <span aria-hidden="true">·</span>}
-
-                                  <Link
-                                    href={{
-                                      pathname: '/tags/[slug]',
-                                      params: { slug: tag.slug },
-                                    }}
-                                    className="hover:underline focus-visible:underline"
-                                  >
-                                    {tag.name}
-                                  </Link>
-                                </li>
-                              ))}
-                            </ul>
-                          )}
+                          <PostTagList tags={post.tags} className="mt-1" />
                         </div>
                       </article>
                     </li>

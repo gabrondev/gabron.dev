@@ -1,9 +1,12 @@
-import { getFormatter, getLocale, getTranslations } from 'next-intl/server';
+import { IconArrowLeft } from '@tabler/icons-react';
 
+import { getFormatter, getLocale, getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 
 import { getPathname, Link } from '@/i18n/navigation';
 import { getPublishedPostBySlug } from '@/post/api/posts';
+import PostTagList from '@/post/components/post-tag-list';
+
 import BlogShell from '@/components/blog-shell';
 
 export default async function PostPage({ params }: PageProps<'/[locale]/posts/[slug]'>) {
@@ -18,6 +21,17 @@ export default async function PostPage({ params }: PageProps<'/[locale]/posts/[s
   if (!post) {
     notFound();
   }
+
+  const publishedAt = new Date(post.publishedAt);
+  const updatedAt = new Date(post.updatedAt);
+
+  const hasBeenUpdated = updatedAt.getTime() > publishedAt.getTime();
+
+  const dateFormat = {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  } as const;
 
   return (
     <BlogShell
@@ -40,41 +54,35 @@ export default async function PostPage({ params }: PageProps<'/[locale]/posts/[s
         }),
       }}
     >
-      <Link href={'/'} className="text-sm hover:underline">
+      <Link
+        href="/"
+        className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground hover:underline focus-visible:underline"
+      >
+        <IconArrowLeft size={16} stroke={1.75} aria-hidden="true" />
         {t('back')}
       </Link>
 
       <article className="mt-8">
-        <header className="mb-8">
-          <h1 className="text-3xl font-bold">{post.title}</h1>
+        <header className="mb-8 border-b border-border pb-8">
+          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{post.title}</h1>
 
-          <p className="mt-3">{post.description}</p>
+          <p className="mt-4 leading-relaxed text-muted-foreground">{post.description}</p>
 
-          <time dateTime={post.publishedAt} className="mt-4 block text-sm opacity-60">
-            {format.dateTime(new Date(post.publishedAt), {
-              year: 'numeric',
-              month: 'numeric',
-              day: 'numeric',
-            })}
-          </time>
+          <div className="mt-6 space-y-1 text-sm text-muted-foreground">
+            <p>
+              {t('publishedAt')}{' '}
+              <time dateTime={post.publishedAt}>{format.dateTime(publishedAt, dateFormat)}</time>
+            </p>
 
-          {post.tags.length > 0 && (
-            <ul className="mt-3 flex flex-wrap gap-3 text-sm">
-              {post.tags.map((tag) => (
-                <li key={tag.id}>
-                  <Link
-                    href={{
-                      pathname: '/tags/[slug]',
-                      params: { slug: tag.slug },
-                    }}
-                    className="hover:underline focus-visible:underline"
-                  >
-                    #{tag.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          )}
+            {hasBeenUpdated && (
+              <p>
+                {t('updatedAt')}{' '}
+                <time dateTime={post.updatedAt}>{format.dateTime(updatedAt, dateFormat)}</time>
+              </p>
+            )}
+          </div>
+
+          <PostTagList tags={post.tags} className="mt-4" />
         </header>
 
         <pre className="whitespace-pre-wrap wrap-break-word">{post.content}</pre>
