@@ -11,7 +11,7 @@ import { Link } from '@/i18n/navigation';
 export type BlogPage = keyof typeof routing.pathnames;
 
 interface SiteHeaderProps {
-  currentPage: BlogPage;
+  currentPage: BlogPage | null;
   currentLocale: Locale;
   hrefs: Record<Locale, string>;
 }

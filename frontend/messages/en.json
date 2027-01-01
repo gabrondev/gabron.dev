@@ -34,5 +34,16 @@
     "introduction": "I have a degree in Computer Engineering and an interest in software development, architecture, and databases.",
     "blogTitle": "About the blog",
     "blogDescription": "I created this space to document what I learn, deepen my knowledge, and share practical experiences in technology and software development."
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "description": "The page you are looking for does not exist or is no longer available.",
+    "back": "Back to posts"
+  },
+  "Error": {
+    "title": "Something went wrong.",
+    "description": "This page could not be loaded. Please try again in a moment.",
+    "retry": "Try again",
+    "back": "Back to posts"
   }
 }

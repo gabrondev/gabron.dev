@@ -6,7 +6,7 @@ import SiteFooter from './site-footer';
 
 interface BlogShellProps {
   children: ReactNode;
-  currentPage: BlogPage;
+  currentPage: BlogPage | null;
   currentLocale: Locale;
   hrefs: Record<Locale, string>;
 }

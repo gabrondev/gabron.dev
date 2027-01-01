@@ -34,5 +34,16 @@
     "introduction": "Sou formado em Engenharia da Computação e tenho interesse em desenvolvimento de software, arquitetura e bancos de dados.",
     "blogTitle": "Sobre o blog",
     "blogDescription": "Criei este espaço para documentar o que aprendo, consolidar meus estudos e compartilhar experiências práticas com tecnologia e desenvolvimento de software."
+  },
+  "NotFound": {
+    "title": "Página não encontrada",
+    "description": "A página que você procura não existe ou não está mais disponível.",
+    "back": "Voltar aos posts"
+  },
+  "Error": {
+    "title": "Algo deu errado.",
+    "description": "Não foi possível carregar esta página. Tente novamente em instantes.",
+    "retry": "Tentar novamente",
+    "back": "Voltar aos posts"
   }
 }
