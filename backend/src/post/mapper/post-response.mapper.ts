@@ -1,22 +1,14 @@
-import type { Locale, Post, Tag } from '@gabron/core';
-import type { PostListItemDto, PostResponseDto, TagResponseDto } from '../dto/post-response-dto.js';
+import type { Locale, Post, PublishedPostListItem } from '@gabron/core';
 
-function toTagResponseDto(tag: Tag, locale: Locale): TagResponseDto {
-  const translation = tag.translations[locale];
+import type { PostListItemDto, PostDetailsDto } from '../dto/post-response-dto.js';
 
-  return {
-    id: tag.id,
-    name: translation.name,
-    slug: translation.slug,
-    alternates: {
-      'pt-BR': tag.translations['pt-BR'].slug,
-      en: tag.translations.en.slug,
-    },
-  };
-}
+import { toTagReferenceDto } from '../../tag/mapper/tag-response.mapper.js';
 
-export function toPostListItemDto(post: Post, locale: Locale): PostListItemDto {
-  if (post.status !== 'PUBLISHED' || !post.publishedAt) {
+export function toPostListItemDto(
+  post: Post | PublishedPostListItem,
+  locale: Locale,
+): PostListItemDto {
+  if (!post.publishedAt || ('status' in post && post.status !== 'PUBLISHED')) {
     throw new Error('Expected a published post.');
   }
 
@@ -43,11 +35,11 @@ export function toPostListItemDto(post: Post, locale: Locale): PostListItemDto {
     alternates,
     publishedAt: post.publishedAt.toISOString(),
     updatedAt: post.updatedAt.toISOString(),
-    tags: post.tags.map((tag) => toTagResponseDto(tag, locale)),
+    tags: post.tags.map((tag) => toTagReferenceDto(tag, locale)),
   };
 }
 
-export function toPostResponseDto(post: Post, locale: Locale): PostResponseDto {
+export function toPostDetailsDto(post: Post, locale: Locale): PostDetailsDto {
   return {
     ...toPostListItemDto(post, locale),
     content: post.translations[locale].content,

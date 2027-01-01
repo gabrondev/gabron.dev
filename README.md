@@ -1,8 +1,9 @@
 # Gabron.dev
 
-Meu blog pessoal e CMS para gerenciamento de conteúdo.
+Personal blog and content management system focused on
+software engineering, technology, and continuous learning.
 
-## Stack
+## Technology Stack
 
 - TypeScript
 - Next.js
@@ -11,3 +12,11 @@ Meu blog pessoal e CMS para gerenciamento de conteúdo.
 - NestJS
 - Prisma
 - PostgreSQL
+
+## Repository Structure
+
+- `core` — Domain models, business rules, and use cases.
+- `backend` — REST API and persistence adapters.
+- `frontend` — Public bilingual blog.
+
+The CMS is planned as a separate application within the monorepo.

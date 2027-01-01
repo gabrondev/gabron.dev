@@ -1,17 +1,8 @@
 import 'server-only';
 
 import type { Locale } from '@/i18n/locale';
-import type { PostListItemResponse, PostResponse } from '../model/post-response';
-
-function getApiUrl(): string {
-  const apiUrl = process.env.API_URL;
-
-  if (!apiUrl) {
-    throw new Error('API_URL is not defined.');
-  }
-
-  return apiUrl.replace(/\/+$/, '');
-}
+import type { PostListItemResponse, PostDetailsResponse } from '../model/post-response';
+import { getApiUrl } from '@/shared/api/get-api-url';
 
 export async function getPublishedPosts(locale: Locale): Promise<PostListItemResponse[]> {
   const url = new URL(`${getApiUrl()}/posts`);
@@ -31,7 +22,7 @@ export async function getPublishedPosts(locale: Locale): Promise<PostListItemRes
 export async function getPublishedPostBySlug(
   slug: string,
   locale: Locale,
-): Promise<PostResponse | null> {
+): Promise<PostDetailsResponse | null> {
   const url = new URL(`${getApiUrl()}/posts/${encodeURIComponent(slug)}`);
   url.searchParams.set('locale', locale);
 

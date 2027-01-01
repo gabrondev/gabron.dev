@@ -19,5 +19,11 @@ export const routing = defineRouting({
   pathnames: {
     '/': '/',
     '/posts/[slug]': '/posts/[slug]',
+    '/tags': '/tags',
+    '/tags/[slug]': '/tags/[slug]',
+    '/about': {
+      'pt-BR': '/sobre',
+      en: '/about',
+    },
   },
 });

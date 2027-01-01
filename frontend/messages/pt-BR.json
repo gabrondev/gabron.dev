@@ -3,7 +3,23 @@
     "empty": "Nenhum post publicado."
   },
   "Post": {
-    "back": "Voltar aos posts"
+    "back": "Voltar aos posts",
+    "publishedAt": "Publicado em",
+    "updatedAt": "Atualizado em"
+  },
+  "Tags": {
+    "title": "Tags",
+    "empty": "Nenhuma tag disponível",
+    "postCount": "{count, plural, one {# post} other {# posts}}"
+  },
+  "Tag": {
+    "back": "Todas as tags"
+  },
+  "Navigation": {
+    "label": "Navegação principal",
+    "posts": "Posts",
+    "tags": "Tags",
+    "about": "Sobre"
   },
   "LanguageSwitcher": {
     "label": "Idioma"
@@ -11,7 +27,23 @@
   "ThemeSwitcher": {
     "light": "Claro",
     "dark": "Escuro",
-    "system": "Sistema",
     "changeTheme": "Tema atual: {current}. Alternar para {next}."
+  },
+  "About": {
+    "title": "Olá, eu sou o Gabriel.",
+    "introduction": "Sou formado em Engenharia da Computação e tenho interesse em desenvolvimento de software, arquitetura e bancos de dados.",
+    "blogTitle": "Sobre o blog",
+    "blogDescription": "Criei este espaço para documentar o que aprendo, consolidar meus estudos e compartilhar experiências práticas com tecnologia e desenvolvimento de software."
+  },
+  "NotFound": {
+    "title": "Página não encontrada",
+    "description": "A página que você procura não existe ou não está mais disponível.",
+    "back": "Voltar aos posts"
+  },
+  "Error": {
+    "title": "Algo deu errado.",
+    "description": "Não foi possível carregar esta página. Tente novamente em instantes.",
+    "retry": "Tentar novamente",
+    "back": "Voltar aos posts"
   }
 }

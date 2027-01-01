@@ -1,62 +1,39 @@
-import { getFormatter, getLocale, getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
+import { getPathname } from '@/i18n/navigation';
 
-import { getPathname, Link } from '@/i18n/navigation';
 import { getPublishedPosts } from '@/post/api/posts';
+import ChronologicalPostList from '@/post/components/chronological-post-list';
+
 import BlogShell from '@/components/blog-shell';
 
 export default async function Home() {
   const locale = await getLocale();
   const t = await getTranslations('Home');
-  const format = await getFormatter();
 
   const posts = await getPublishedPosts(locale);
 
   return (
     <BlogShell
+      currentPage="/"
       currentLocale={locale}
       hrefs={{
-        'pt-BR': getPathname({ locale: 'pt-BR', href: '/' }),
-        en: getPathname({ locale: 'en', href: '/' }),
+        'pt-BR': getPathname({
+          locale: 'pt-BR',
+          href: '/',
+        }),
+        en: getPathname({
+          locale: 'en',
+          href: '/',
+        }),
       }}
     >
-      <h1 className="sr-only">Posts</h1>
-      {posts.length === 0 && <p>{t('empty')}</p>}
+      <h1 className="mb-12 text-3xl font-bold tracking-tight">Posts</h1>
 
-      <ul className="space-y-8">
-        {posts.map((post) => (
-          <li key={post.id}>
-            <article>
-              <time dateTime={post.publishedAt} className="text-sm opacity-60">
-                {format.dateTime(new Date(post.publishedAt), {
-                  year: 'numeric',
-                  month: 'numeric',
-                  day: 'numeric',
-                })}
-              </time>
-
-              <h2 className="text-xl font-semibold">
-                <Link
-                  href={{
-                    pathname: '/posts/[slug]',
-                    params: { slug: post.slug },
-                  }}
-                  className="hover:underline"
-                >
-                  {post.title}
-                </Link>
-              </h2>
-
-              <p className="mt-2">{post.description}</p>
-
-              <ul className="mt-3 flex flex-wrap gap-3 text-sm">
-                {post.tags.map((tag) => (
-                  <li key={tag.id}>#{tag.name}</li>
-                ))}
-              </ul>
-            </article>
-          </li>
-        ))}
-      </ul>
+      {posts.length === 0 ? (
+        <p className="text-muted-foreground">{t('empty')}</p>
+      ) : (
+        <ChronologicalPostList posts={posts} />
+      )}
     </BlogShell>
   );
 }

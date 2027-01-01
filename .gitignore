@@ -1,25 +1,33 @@
-# Dependências
+# Dependencies
 node_modules/
 
-# Builds e caches
+# Build artifacts and caches
 dist/
 .next/
 out/
 coverage/
 *.tsbuildinfo
+/frontend/build/
 
-# Variáveis de ambiente
-.env
-.env.*
+# Generated files
+next-env.d.ts
+/backend/src/generated/prisma/
+
+# Environment files and certificates
+.env*
 !.env.example
+*.pem
 
-# Hospedagem
+# Deployment
 .vercel/
 
-# Sistema operacional
+# Debug logs
+npm-debug.log*
+
+# Operating system
 .DS_Store
 Thumbs.db
 
-# Referências e instruções locais de IA
+# Local references and AI instructions
 referencias/
 AGENTS.md

@@ -8,7 +8,7 @@ import {
   type PostRepository,
 } from '../src/index.ts';
 
-import { createPostProps } from './fixtures/post.ts';
+import { createPostProps, createPublishedPostListItem } from './fixtures/post.ts';
 
 function createRepositoryMock() {
   return {
@@ -19,8 +19,8 @@ function createRepositoryMock() {
 }
 
 describe('ListPublishedPosts', () => {
-  it('should return published posts', async () => {
-    const post = new Post(createPostProps());
+  it('should return published post list items', async () => {
+    const post = createPublishedPostListItem();
     const repository = createRepositoryMock();
 
     repository.findAllPublished.mockResolvedValue([post]);

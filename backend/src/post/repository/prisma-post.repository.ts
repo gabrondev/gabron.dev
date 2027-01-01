@@ -1,27 +1,13 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { Post, Tag, type PostRepository, type Locale, type Localized } from '@gabron/core';
-
+import type { Post, PostRepository, Locale, PublishedPostListItem } from '@gabron/core';
 import { PrismaService } from '../../database/prisma.service.js';
-import { Prisma } from '../../generated/prisma/client.js';
-import type { Locale as PrismaLocale } from '../../generated/prisma/enums.js';
-
-const PRISMA_LOCALES = {
-  'pt-BR': 'PT_BR',
-  en: 'EN',
-} satisfies Record<Locale, PrismaLocale>;
-
-const postInclude = {
-  translations: true,
-  tags: {
-    include: {
-      translations: true,
-    },
-  },
-} as const satisfies Prisma.PostInclude;
-
-type PostWithRelations = Prisma.PostGetPayload<{
-  include: typeof postInclude;
-}>;
+import {
+  postInclude,
+  postListItemSelect,
+  toDomainPost,
+  toPublishedPostListItem,
+} from '../mapper/prisma-post.mapper.js';
+import { PRISMA_LOCALES } from '../../database/prisma-locale.js';
 
 @Injectable()
 export class PrismaPostRepository implements PostRepository {
@@ -30,7 +16,7 @@ export class PrismaPostRepository implements PostRepository {
     private readonly prisma: PrismaService,
   ) {}
 
-  async findAllPublished(): Promise<Post[]> {
+  async findAllPublished(): Promise<PublishedPostListItem[]> {
     const posts = await this.prisma.post.findMany({
       where: {
         status: 'PUBLISHED',
@@ -38,10 +24,10 @@ export class PrismaPostRepository implements PostRepository {
       orderBy: {
         publishedAt: 'desc',
       },
-      include: postInclude,
+      select: postListItemSelect,
     });
 
-    return posts.map((post) => this.toDomain(post));
+    return posts.map(toPublishedPostListItem);
   }
 
   async findPublishedBySlug(slug: string, locale: Locale): Promise<Post | null> {
@@ -58,40 +44,6 @@ export class PrismaPostRepository implements PostRepository {
       include: postInclude,
     });
 
-    return post ? this.toDomain(post) : null;
-  }
-
-  private toDomain(post: PostWithRelations): Post {
-    return new Post({
-      id: post.id,
-      translations: this.toLocalized(post.translations),
-      status: post.status,
-      createdAt: post.createdAt,
-      updatedAt: post.updatedAt,
-      publishedAt: post.publishedAt,
-      tags: post.tags.map(
-        (tag) =>
-          new Tag({
-            id: tag.id,
-            translations: this.toLocalized(tag.translations),
-          }),
-      ),
-    });
-  }
-
-  private toLocalized<T extends { locale: PrismaLocale }>(
-    translations: readonly T[],
-  ): Localized<T> {
-    const ptBr = translations.find((translation) => translation.locale === PRISMA_LOCALES['pt-BR']);
-    const en = translations.find((translation) => translation.locale === PRISMA_LOCALES.en);
-
-    if (!ptBr || !en) {
-      throw new Error('Expected translations for all supported locales.');
-    }
-
-    return {
-      'pt-BR': ptBr,
-      en,
-    };
+    return post ? toDomainPost(post) : null;
   }
 }
