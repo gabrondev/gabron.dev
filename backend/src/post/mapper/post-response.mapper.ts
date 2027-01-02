@@ -43,5 +43,6 @@ export function toPostDetailsDto(post: Post, locale: Locale): PostDetailsDto {
   return {
     ...toPostListItemDto(post, locale),
     content: post.translations[locale].content,
+    headings: post.translations[locale].headings,
   };
 }

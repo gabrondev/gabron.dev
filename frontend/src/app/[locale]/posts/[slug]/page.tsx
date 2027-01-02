@@ -6,6 +6,7 @@ import PostTagList from '@/post/components/post-tag-list';
 import BlogShell from '@/components/blog-shell';
 import BackLink from '@/shared/components/back-link';
 import PostContent from '@/post/components/post-content';
+import PostTableOfContents from '@/post/components/post-table-of-contents';
 
 export default async function PostPage({ params }: PageProps<'/[locale]/posts/[slug]'>) {
   const { slug } = await params;
@@ -77,7 +78,11 @@ export default async function PostPage({ params }: PageProps<'/[locale]/posts/[s
           <PostTagList tags={post.tags} className="mt-4" />
         </header>
 
-        <PostContent content={post.content} />
+        <div className="relative">
+          <PostTableOfContents headings={post.headings} />
+
+          <PostContent content={post.content} headings={post.headings} />
+        </div>
       </article>
     </BlogShell>
   );

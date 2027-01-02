@@ -1,4 +1,4 @@
-import type { Locale, Localized } from '@gabron/core';
+import type { Locale, Localized, PostHeading } from '@gabron/core';
 import type { TagReferenceDto } from '../../tag/dto/tag-response-dto.js';
 
 export interface PostListItemDto {
@@ -15,4 +15,5 @@ export interface PostListItemDto {
 
 export interface PostDetailsDto extends PostListItemDto {
   content: string;
+  headings: readonly PostHeading[];
 }

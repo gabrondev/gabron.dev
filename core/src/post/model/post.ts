@@ -8,6 +8,7 @@ export interface PostTranslation {
   readonly slug: string | null;
   readonly description: string;
   readonly content: string;
+  readonly headings: readonly PostHeading[];
 }
 
 export interface PostProps {
@@ -18,6 +19,12 @@ export interface PostProps {
   updatedAt: Date;
   publishedAt: Date | null;
   tags: readonly Tag[];
+}
+
+export interface PostHeading {
+  readonly id: string;
+  readonly text: string;
+  readonly level: 1 | 2 | 3 | 4 | 5 | 6;
 }
 
 export class Post {
@@ -87,6 +94,6 @@ export class Post {
       }
     }
 
-    return { title, slug, description, content };
+    return { title, slug, description, content, headings: translation.headings };
   }
 }

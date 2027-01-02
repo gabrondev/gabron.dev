@@ -4,14 +4,15 @@ import { MarkdownAsync } from 'react-markdown';
 import rehypeShiki, { type RehypeShikiOptions } from '@shikijs/rehype';
 import remarkGfm from 'remark-gfm';
 import { useTranslations } from 'next-intl';
-
 import PostLink from './post-link';
-
 import './post-content.css';
 import PostCodeBlock from './post-code-block';
+import type { PostHeadingResponse } from '../model/post-response';
+import remarkPostHeadingIds from '../markdown/remark-post-heading-ids';
 
 interface PostContentProps {
   content: string;
+  headings: readonly PostHeadingResponse[];
 }
 
 const shikiOptions: RehypeShikiOptions = {
@@ -32,13 +33,13 @@ const shikiOptions: RehypeShikiOptions = {
   ],
 };
 
-export default function PostContent({ content }: PostContentProps) {
+export default function PostContent({ content, headings }: PostContentProps) {
   const t = useTranslations('Post');
 
   return (
     <div className="post-content">
       <MarkdownAsync
-        remarkPlugins={[remarkGfm]}
+        remarkPlugins={[remarkGfm, [remarkPostHeadingIds, headings]]}
         rehypePlugins={[[rehypeShiki, shikiOptions]]}
         components={{
           a: PostLink,

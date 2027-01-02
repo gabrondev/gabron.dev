@@ -8,13 +8,27 @@ export function createPostProps(overrides: Partial<PostProps> = {}): PostProps {
         title: 'Introdução ao TypeScript',
         slug: 'introducao-ao-typescript',
         description: 'Aprendendo os fundamentos do TypeScript.',
-        content: '# Introdução\n\nMeu primeiro artigo.',
+        content: '## Introdução\n\nMeu primeiro artigo.',
+        headings: [
+          {
+            id: 'section-introducao',
+            text: 'Introdução',
+            level: 2,
+          },
+        ],
       },
       en: {
         title: 'Introduction to TypeScript',
         slug: 'introduction-to-typescript',
         description: 'Learning the fundamentals of TypeScript.',
-        content: '# Introduction\n\nMy first article.',
+        content: '## Introduction\n\nMy first article.',
+        headings: [
+          {
+            id: 'section-introduction',
+            text: 'Introduction',
+            level: 2,
+          },
+        ],
       },
     },
     status: 'PUBLISHED',

@@ -41,6 +41,7 @@ describe('Post', () => {
       slug: null,
       description: '',
       content: '',
+      headings: [],
     };
 
     const post = new Post(

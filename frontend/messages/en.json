@@ -11,7 +11,8 @@
     "copyCode": "Copy code",
     "codeCopied": "Copied!",
     "codeCopyError": "Failed to copy",
-    "plainText": "Plain text"
+    "plainText": "Plain text",
+    "tableOfContents": "In this post"
   },
   "Tags": {
     "title": "Tags",

@@ -41,6 +41,12 @@
     @apply bg-background text-foreground font-sans antialiased;
   }
 
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
   /* Solution to scrollbar gutter in pages that are smaller then the viewport */
   .viewport-aligned {
     padding-inline-start: max(0px, calc(100vw - 100%));

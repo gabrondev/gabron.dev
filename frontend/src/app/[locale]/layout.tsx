@@ -28,6 +28,7 @@ export default async function RootLayout({ children }: LayoutProps<'/[locale]'>)
     <html
       lang={locale}
       className={`${geist.variable} ${geistMono.variable}`}
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
       <body>

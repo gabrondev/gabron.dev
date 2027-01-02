@@ -30,6 +30,18 @@
   font-size: 1rem;
 }
 
+/* Heading anchors */
+
+.post-content :where(h1, h2, h3, h4, h5, h6)[id] {
+  scroll-margin-top: 8rem;
+}
+
+@media (min-width: 420px) {
+  .post-content :where(h1, h2, h3, h4, h5, h6)[id] {
+    scroll-margin-top: 6rem;
+  }
+}
+
 /* Paragraphs and inline elements */
 
 .post-content p {
