@@ -25,5 +25,6 @@ export const routing = defineRouting({
       'pt-BR': '/sobre',
       en: '/about',
     },
+    '/posts/[slug]/markdown': '/posts/[slug]/markdown',
   },
 });

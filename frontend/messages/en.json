@@ -12,7 +12,12 @@
     "codeCopied": "Copied!",
     "codeCopyError": "Failed to copy",
     "plainText": "Plain text",
-    "tableOfContents": "In this post"
+    "tableOfContents": "In this post",
+    "downloadMarkdown": "Download Markdown",
+    "copyMarkdown": "Copy Markdown",
+    "copyingMarkdown": "Copying...",
+    "markdownCopied": "Copied!",
+    "markdownCopyError": "Failed to copy"
   },
   "Tags": {
     "title": "Tags",

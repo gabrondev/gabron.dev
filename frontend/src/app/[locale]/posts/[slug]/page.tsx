@@ -8,6 +8,8 @@ import BackLink from '@/shared/components/back-link';
 import PostContent from '@/post/components/post-content';
 import PostTableOfContents from '@/post/components/post-table-of-contents';
 import { PostImageSource } from '@/post/model/post-image';
+import PostMarkdownDownload from '@/post/components/post-markdown-download';
+import PostMarkdownCopy from '@/post/components/post-markdown-copy';
 
 export default async function PostPage({ params }: PageProps<'/[locale]/posts/[slug]'>) {
   const { slug } = await params;
@@ -32,6 +34,14 @@ export default async function PostPage({ params }: PageProps<'/[locale]/posts/[s
     month: 'long',
     day: 'numeric',
   } as const;
+
+  const markdownHref = getPathname({
+    locale,
+    href: {
+      pathname: '/posts/[slug]/markdown',
+      params: { slug: post.slug },
+    },
+  });
 
   const mockImages: readonly PostImageSource[] = [
     {
@@ -90,6 +100,11 @@ export default async function PostPage({ params }: PageProps<'/[locale]/posts/[s
           </div>
 
           <PostTagList tags={post.tags} className="mt-4" />
+
+          <div className="mt-6 flex flex-wrap items-center gap-4">
+            <PostMarkdownDownload href={markdownHref} />
+            <PostMarkdownCopy href={markdownHref} />
+          </div>
         </header>
 
         <div className="relative">
