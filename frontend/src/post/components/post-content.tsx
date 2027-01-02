@@ -9,10 +9,13 @@ import './post-content.css';
 import PostCodeBlock from './post-code-block';
 import type { PostHeadingResponse } from '../model/post-response';
 import remarkPostHeadingIds from '../markdown/remark-post-heading-ids';
+import { PostImageSource } from '../model/post-image';
+import PostImage from './post-image';
 
 interface PostContentProps {
   content: string;
   headings: readonly PostHeadingResponse[];
+  images: readonly PostImageSource[];
 }
 
 const shikiOptions: RehypeShikiOptions = {
@@ -33,7 +36,7 @@ const shikiOptions: RehypeShikiOptions = {
   ],
 };
 
-export default function PostContent({ content, headings }: PostContentProps) {
+export default function PostContent({ content, headings, images }: PostContentProps) {
   const t = useTranslations('Post');
 
   return (
@@ -62,9 +65,17 @@ export default function PostContent({ content, headings }: PostContentProps) {
               <table>{children}</table>
             </div>
           ),
+          img: ({ src, alt, title }) => {
+            const image = images.find((image) => image.src === src);
+
+            if (!image) {
+              throw new Error('Missing post image metadata.');
+            }
+
+            return <PostImage image={image} alt={alt ?? ''} title={title} />;
+          },
         }}
         skipHtml
-        disallowedElements={['img']}
       >
         {content}
       </MarkdownAsync>
