@@ -5,7 +5,19 @@
   "Post": {
     "back": "Voltar aos posts",
     "publishedAt": "Publicado em",
-    "updatedAt": "Atualizado em"
+    "updatedAt": "Atualizado em",
+    "opensInNewTab": "Abre em uma nova aba",
+    "scrollableTable": "Tabela com rolagem horizontal",
+    "copyCode": "Copiar código",
+    "codeCopied": "Copiado!",
+    "codeCopyError": "Falha ao copiar",
+    "plainText": "Texto puro",
+    "tableOfContents": "Neste post",
+    "downloadMarkdown": "Baixar Markdown",
+    "copyMarkdown": "Copiar Markdown",
+    "copyingMarkdown": "Copiando...",
+    "markdownCopied": "Copiado!",
+    "markdownCopyError": "Falha ao copiar"
   },
   "Tags": {
     "title": "Tags",

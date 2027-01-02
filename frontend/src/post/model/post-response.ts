@@ -15,4 +15,11 @@ export interface PostListItemResponse {
 
 export interface PostDetailsResponse extends PostListItemResponse {
   content: string;
+  headings: readonly PostHeadingResponse[];
+}
+
+export interface PostHeadingResponse {
+  id: string;
+  text: string;
+  level: 1 | 2 | 3 | 4 | 5 | 6;
 }

@@ -1,4 +1,9 @@
-import { Post, type PublishedPostListItem } from '@gabron/core';
+import {
+  Post,
+  type PostTranslation,
+  type PostHeading,
+  type PublishedPostListItem,
+} from '@gabron/core';
 import { toLocalized } from '../../database/prisma-locale.js';
 import type { Prisma } from '../../generated/prisma/client.js';
 import { tagInclude, toDomainTag } from '../../tag/mapper/prisma-tag.mapper.js';
@@ -36,10 +41,27 @@ type PostListItemRow = Prisma.PostGetPayload<{
   select: typeof postListItemSelect;
 }>;
 
+function toDomainPostTranslation(
+  translation: PostWithRelations['translations'][number],
+): PostTranslation {
+  return {
+    title: translation.title,
+    slug: translation.slug,
+    description: translation.description,
+    content: translation.content,
+    headings: translation.headings as unknown as readonly PostHeading[],
+  };
+}
+
 export function toDomainPost(post: PostWithRelations): Post {
+  const translations = toLocalized(post.translations);
+
   return new Post({
     id: post.id,
-    translations: toLocalized(post.translations),
+    translations: {
+      'pt-BR': toDomainPostTranslation(translations['pt-BR']),
+      en: toDomainPostTranslation(translations.en),
+    },
     status: post.status,
     createdAt: post.createdAt,
     updatedAt: post.updatedAt,

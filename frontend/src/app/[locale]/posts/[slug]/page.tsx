@@ -5,6 +5,11 @@ import { getPublishedPostBySlug } from '@/post/api/posts';
 import PostTagList from '@/post/components/post-tag-list';
 import BlogShell from '@/components/blog-shell';
 import BackLink from '@/shared/components/back-link';
+import PostContent from '@/post/components/post-content';
+import PostTableOfContents from '@/post/components/post-table-of-contents';
+import { PostImageSource } from '@/post/model/post-image';
+import PostMarkdownDownload from '@/post/components/post-markdown-download';
+import PostMarkdownCopy from '@/post/components/post-markdown-copy';
 
 export default async function PostPage({ params }: PageProps<'/[locale]/posts/[slug]'>) {
   const { slug } = await params;
@@ -29,6 +34,27 @@ export default async function PostPage({ params }: PageProps<'/[locale]/posts/[s
     month: 'long',
     day: 'numeric',
   } as const;
+
+  const markdownHref = getPathname({
+    locale,
+    href: {
+      pathname: '/posts/[slug]/markdown',
+      params: { slug: post.slug },
+    },
+  });
+
+  const mockImages: readonly PostImageSource[] = [
+    {
+      src: '/images/markdown-landscape.jpg',
+      width: 1200,
+      height: 800,
+    },
+    {
+      src: '/images/markdown-portrait.jpg',
+      width: 800,
+      height: 1200,
+    },
+  ];
 
   return (
     <BlogShell
@@ -74,9 +100,18 @@ export default async function PostPage({ params }: PageProps<'/[locale]/posts/[s
           </div>
 
           <PostTagList tags={post.tags} className="mt-4" />
+
+          <div className="mt-6 flex flex-wrap items-center gap-4">
+            <PostMarkdownDownload href={markdownHref} />
+            <PostMarkdownCopy href={markdownHref} />
+          </div>
         </header>
 
-        <pre className="whitespace-pre-wrap wrap-break-word">{post.content}</pre>
+        <div className="relative">
+          <PostTableOfContents headings={post.headings} />
+
+          <PostContent content={post.content} headings={post.headings} images={mockImages} />
+        </div>
       </article>
     </BlogShell>
   );

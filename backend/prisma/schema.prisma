@@ -43,6 +43,7 @@ model PostTranslation {
   slug        String?
   description String
   content     String  @db.Text
+  headings    Json    @default("[]") @db.JsonB
 
   post Post @relation(fields: [postId], references: [id], onDelete: Cascade)
 

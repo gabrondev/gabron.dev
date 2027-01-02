@@ -47,13 +47,30 @@ type PostListItemRow = Prisma.PostGetPayload<{
 const postId = '550e8400-e29b-41d4-a716-446655440001';
 const tagId = '550e8400-e29b-41d4-a716-446655440000';
 
+const ptBrHeadings: Prisma.JsonArray = [
+  {
+    id: 'section-introducao',
+    text: 'Introdução',
+    level: 2,
+  },
+];
+
+const enHeadings: Prisma.JsonArray = [
+  {
+    id: 'section-introduction',
+    text: 'Introduction',
+    level: 2,
+  },
+];
+
 const ptBrTranslation = {
   postId,
   locale: 'PT_BR',
   title: 'Introdução ao TypeScript',
   slug: 'introducao-ao-typescript',
   description: 'Aprendendo os fundamentos do TypeScript.',
-  content: '# Introdução\n\nMeu primeiro artigo.',
+  content: '## Introdução\n\nMeu primeiro artigo.',
+  headings: ptBrHeadings,
 } as const;
 
 const enTranslation = {
@@ -62,7 +79,8 @@ const enTranslation = {
   title: 'Introduction to TypeScript',
   slug: 'introduction-to-typescript',
   description: 'Learning the fundamentals of TypeScript.',
-  content: '# Introduction\n\nMy first article.',
+  content: '## Introduction\n\nMy first article.',
+  headings: enHeadings,
 } as const;
 
 const ptBrTagTranslation = {
@@ -227,6 +245,7 @@ describe('Posts (HTTP)', () => {
           .expect({
             ...createExpectedPostListItem(scenario),
             content: scenario.translation.content,
+            headings: scenario.translation.headings,
           });
 
         expect(prismaMock.post.findFirst).toHaveBeenCalledExactlyOnceWith({
